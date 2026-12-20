@@ -306,3 +306,28 @@ test('only a missing optional snapshot permits fallback; malformed JSON fails im
   }), /1 attempt/)
   assert.equal(calls, 1)
 })
+
+test('Hostinger timeouts switch to fresh, bounded IPv4 reads of the same URL', async () => {
+  const url = 'https://example.com/snapshot.json'
+  const delays = [], indexes = []
+  const options = {
+    fetchImpl: async () => { throw new TypeError('fetch failed', { cause: { code: 'ETIMEDOUT' } }) },
+    sleep: async ms => delays.push(ms),
+    ipv4Impl: async (target, config, index) => {
+      assert.equal(target, url)
+      assert.equal(config.redirect, 'error')
+      indexes.push(index)
+      if (!index) throw new Error('timeout')
+      return new Response('{"ok":true}')
+    },
+  }
+  assert.deepEqual(await fetchHostJson(url, 'Snapshot', options), { ok: true })
+  assert.deepEqual(indexes, [0, 1])
+  assert.deepEqual(delays, [5000, 10000])
+  await assert.rejects(fetchHostJson(url, 'Snapshot', { ...options,
+    ipv4Impl: async () => { throw new Error('timeout') },
+  }), /3 attempt.*timeout/)
+  await assert.rejects(fetchHostJson(url, 'Snapshot', { ...options,
+    ipv4Impl: async () => new Response('invalid'),
+  }), /2 attempt/)
+})
