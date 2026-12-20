@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 
 export type Team = {
   id: string
@@ -149,8 +149,11 @@ function loadWpblData(path: string) {
   return dataPromises.get(path)!
 }
 
+export const SnapshotContext = createContext<WpblData | null>(null)
+
 export function useWpblData(path = '/data/wpbl/snapshot.json') {
-  const [data, setData] = useState<WpblData | null>(null)
+  const snapshot = useContext(SnapshotContext)
+  const [data, setData] = useState<WpblData | null>(path === '/data/wpbl/snapshot.json' ? snapshot : null)
   const [error, setError] = useState('')
 
   useEffect(() => {

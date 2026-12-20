@@ -3,20 +3,25 @@
     "label": "Official WPBL statistics feed",
     "url": "https://stats.womensprobaseballleague.com/v1/games"
   },
-  "fetchedAt": "2026-08-30T18:09:45.283Z",
-  "throughDate": "2026-08-29",
+  "fetchedAt": "2026-12-19T15:28:30.467Z",
+  "throughDate": "2026-09-22",
   "timeZone": "America/New_York",
   "transformations": [
     "Used completed official box scores only for leaderboards and player snapshots.",
+    "Fetched every games page through an empty page using explicit limit and offset.",
+    "Joined changing source player IDs by official profile URL or explicit reviewed aliases; preserved source IDs.",
+    "Normalized ERA to seven innings to match official WPBL season statistics.",
     "Removed duplicate unplayed listings when a completed game existed for the same date and matchup.",
     "Applied a consistent 60-minute correction to the feed's 2026 game times."
   ],
   "quality": {
-    "feedGames": 50,
-    "publishedGames": 25,
-    "duplicateOrPlaceholderGamesRemoved": 25,
-    "completedGames": 24,
-    "verifiedBoxscores": 24,
-    "boxscoreErrors": []
+    "feedGames": 71,
+    "publishedGames": 40,
+    "duplicateOrPlaceholderGamesRemoved": 31,
+    "completedGames": 40,
+    "verifiedBoxscores": 40,
+    "boxscoreErrors": [],
+    "sourceStale": false,
+    "overdueGameIds": []
   }
 }

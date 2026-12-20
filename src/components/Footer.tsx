@@ -20,7 +20,9 @@ export default function Footer() {
             <Link to="/schedule">Schedule</Link>
             <Link to="/leaders">Leaders</Link>
             <Link to="/blog">Project Notes</Link>
-            <Link to="/about">Our Mission</Link>
+            <Link to="/about">About us</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/terms">Terms of Use</Link>
           </div>
           <div>
             <h4>Connect</h4>

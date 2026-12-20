@@ -87,10 +87,13 @@ test('the public build contains exact deep routes, metadata, sitemap, and a true
   const routeFiles = await readdir(resolve(siteDir, 'dist/_routes'))
   const routeHtml = await Promise.all(routeFiles.map((file) => read(`dist/_routes/${file}`)))
 
-  assert.equal(routeFiles.length, 69)
-  assert.equal(buildManifest.routeShells, 70)
-  assert.equal(buildManifest.sitemapUrls, 69)
-  assert.equal((sitemap.match(/<url>/g) || []).length, 69)
+  assert.equal(routeFiles.length, 71)
+  assert.equal(buildManifest.routeShells, 72)
+  assert.equal(buildManifest.sitemapUrls, 71)
+  assert.equal((sitemap.match(/<url>/g) || []).length, 71)
+  assert.ok(sitemap.includes('/inaugural-60/raine-padgham'))
+  const raineDraft = routeHtml.find(html => html.includes('https://shesonfirst.com/inaugural-60/raine-padgham'))
+  assert.match(raineDraft, /<meta name="robots" content="index,follow"/)
   for (const slug of ['denae-benites', 'ashton-lansdell', 'claire-eccles', 'kelsie-whitmore', 'alli-schroder']) {
     assert.ok(sitemap.includes(`/inaugural-60/${slug}`))
     assert.ok(!sitemap.includes(`/features/${slug}`))
@@ -215,12 +218,61 @@ test('staged review sources retain privacy headers and use the consistent low-fr
   assert.match(denaeReview, /About 5 minutes/)
   assert.match(denaeReview, /aria-label="She&rsquo;s On First home"/)
   assert.match(denaeReview, /class="home-link" href="\/"/)
-  assert.doesNotMatch(denaeReview, /September 3|Reply by|Deadline to be set when sent/)
+  assert.doesNotMatch(denaeReview, /Reply by|Deadline to be set when sent/)
   assert.doesNotMatch(denaeReview, /Your private profile preview/)
   assert.match(claireReview, /<tr><td>2026<\/td><td>Canada<\/td><td>Women&rsquo;s Baseball World Cup qualifier<\/td><td>OF<\/td><\/tr>/)
   assert.doesNotMatch(claireReview, /Women&rsquo;s Baseball World Cup qualifier<\/td><td>OF \/ LHP/)
   assert.doesNotMatch(claireReview, /55 kg|121 lb/)
-  assert.match(denaeFeature, /Player factual review pending/)
+  assert.match(denaeFeature, /Review window closed · Corrections welcome/)
   assert.doesNotMatch(denaeFeature, /Factual review not yet sent/)
   assert.doesNotMatch(denaeFeature, /has not yet been invited/)
+})
+
+test('every public page is readable without scripts and has a Markdown counterpart', async () => {
+  const { DOMParser } = await import('linkedom')
+  const index = await read('dist/llms.txt')
+  const rules = await read('dist/.htaccess')
+  const pages = new Map()
+  for (const file of ['index.html', ...(await readdir('dist/_routes')).map(name => '_routes/' + name)]) {
+    const doc = new DOMParser().parseFromString(await read('dist/' + file), 'text/html')
+    const url = doc.querySelector('link[rel=canonical]').getAttribute('href')
+    const path = new URL(url).pathname
+    if (doc.querySelector('meta[name=robots]').content.includes('noindex')) {
+      assert.ok(!index.includes(url))
+      continue
+    }
+    const mdPath = 'markdown/' + (path.slice(1) || 'index') + '.md'
+    const md = await read('dist/' + mdPath)
+    assert.ok(index.includes('](' + url + ')') && index.includes('/' + mdPath + ')'), path)
+    assert.ok(rules.includes(' ' + mdPath + ' [L]'), path)
+    assert.equal(doc.querySelectorAll('h1').length, 1, path)
+    assert.match(md, /^# .+/m, path)
+    assert.doesNotMatch(md, /\/review\/|Loading this player/)
+    for (const link of ['/about','/contact','/terms','mailto:baseball@shesonfirst.com']) {
+      assert.ok(doc.querySelector('footer a[href="' + link + '"]'), path)
+    }
+    pages.set(path, { doc, md })
+  }
+  assert.equal(pages.size, 71)
+  const home = pages.get('/').doc
+  const { publisher } = JSON.parse(home.querySelector('#sof-structured-data').textContent)
+  assert.equal(publisher['@type'], 'Organization')
+  assert.ok(publisher.sameAs.includes('https://www.instagram.com/sheson1st/'))
+  assert.match(await read('dist/robots.txt'), /Content-Signal: search=yes, ai-train=no/)
+  assert.match(rules, /Header merge Vary Accept/)
+  assert.match(rules, /Header add Link .*llms\.txt/)
+  const { players } = await rosterPlayers()
+  const editorial = await json('src/data/editorialProfiles.json')
+  for (const { name: rosterName, slug } of players) {
+    const name = editorial[slug]?.name || rosterName
+    const { doc, md } = pages.get('/inaugural-60/' + slug)
+    assert.equal(doc.querySelector('h1').textContent.trim(), name, slug)
+    assert.equal(JSON.parse(doc.querySelector('#sof-structured-data').textContent).name, name, slug)
+    assert.ok(md.includes('# ' + name), slug)
+    assert.equal(doc.querySelectorAll('.player-stats-section').length, 2, slug)
+    for (const label of ['Regular season Snapshot', 'Postseason Snapshot']) {
+      assert.ok(md.includes(label), slug)
+    }
+    if (doc.querySelector('#player-story')) assert.ok(md.includes('What we checked'), slug)
+  }
 })

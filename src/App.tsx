@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import Layout from './components/Layout'
+import SiteInfo from './pages/SiteInfo'
 import Home from './pages/Home'
 import Blog from './pages/Blog'
 import Article from './pages/Article'
@@ -47,6 +48,8 @@ export default function App() {
         <Route path="/blog/:slug" element={<Article />} />
         {Object.keys(profiles).map(slug => <Route key={slug} path={`/features/${slug}`} element={<LegacyPlayerLink slug={slug} />} />)}
         <Route path="/analysis/wpbl-first-month" element={<WpblFirstMonthAnalysis />} />
+        <Route path="/contact" element={<SiteInfo contact />} />
+        <Route path="/terms" element={<SiteInfo />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

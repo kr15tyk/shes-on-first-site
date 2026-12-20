@@ -1,3 +1,4 @@
+import { loadRenderer, markdown } from './prerender.mjs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -7,7 +8,6 @@ const siteDir = resolve(scriptDir, '..')
 const distDir = resolve(siteDir, 'dist')
 const routeDir = resolve(distDir, '_routes')
 const siteUrl = 'https://shesonfirst.com'
-const lastModified = '2026-08-26'
 const includePrivateReviews = process.env.INCLUDE_PRIVATE_REVIEWS === '1'
 
 const escapeHtml = (value) => String(value)
@@ -76,6 +76,7 @@ const articles = [...articleSource.matchAll(articlePattern)].map((match) => ({
   date: match[4],
 }))
 
+const publisher = JSON.parse(await readFile(resolve(siteDir, 'src/data/publisher.json'), 'utf8'))
 const routes = [
   {
     path: '/',
@@ -83,7 +84,7 @@ const routes = [
     description: 'Independent women’s baseball coverage built around sourced player profiles, transparent WPBL data, and original stories.',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
+      '@type': 'WebSite', publisher,
       name: "She's On First",
       url: `${siteUrl}/`,
     },
@@ -108,12 +109,16 @@ const routes = [
     description: "Why She's On First is building a sourced, independent record of women’s baseball and the WPBL’s Inaugural 60.",
     structuredData: { '@context': 'https://schema.org', '@type': 'AboutPage', name: "Our Mission — She's On First", url: `${siteUrl}/about` },
   },
-  ...players.map((player) => ({
+  { path: '/contact', title: "Contact She's On First", description: 'Send corrections, sources and story ideas to the editors.',
+    structuredData: { '@context': 'https://schema.org', '@type': 'ContactPage', name: "Contact She's On First", url: siteUrl + '/contact' } },
+  { path: '/terms', title: "Terms of Use | She's On First", description: 'How to cite our reporting and use materials on this site.' },
+  ...players.map(({ slug, name, position }) => ({ slug, name: profiles[slug]?.name || name, position })).map((player) => ({
     path: `/inaugural-60/${player.slug}`,
     title: `${player.name} — WPBL Player | She's On First`,
     description: `${player.name} is part of the WPBL’s Inaugural 60. View her player profile and separate regular-season and postseason statistics.`,
     type: 'profile',
-    lastmod: profiles[player.slug]?.updated || lastModified,
+    indexable: profiles[player.slug]?.published !== false,
+    lastmod: profiles[player.slug]?.updated,
     structuredData: { '@context': 'https://schema.org', '@type': 'Person', name: player.name, jobTitle: `Professional baseball ${player.position}`, url: `${siteUrl}/inaugural-60/${player.slug}` },
   })),
   ...articles.map((article) => ({
@@ -140,9 +145,26 @@ if (!includePrivateReviews) {
   await rm(resolve(distDir, 'review'), { recursive: true, force: true })
 }
 
+const render = await loadRenderer()
+const markdownRules = []
 const routeRules = []
+const resources = []
+await mkdir(resolve(distDir, 'markdown'), { recursive: true })
 for (const [index, route] of routes.entries()) {
-  const html = routeShell(baseHtml, route)
+  let html = routeShell(baseHtml, route)
+  if (route.indexable !== false) {
+    const body = render(route.path)
+    const url = siteUrl + route.path
+    const alternate = '/markdown/' + (route.path.slice(1) || 'index') + '.md'
+    await mkdir(dirname(resolve(distDir, '.' + alternate)), { recursive: true })
+    await writeFile(resolve(distDir, '.' + alternate), markdown(body, url))
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+    const pattern = route.path === '/' ? '^$' : `^${escapePattern(route.path.slice(1))}/?$`
+    markdownRules.push(`  RewriteCond %{HTTP_ACCEPT} "(^|,)[[:space:]]*text/markdown([[:space:]]*[,;]|$)" [NC]
+  RewriteCond %{HTTP_ACCEPT} "!text/markdown[[:space:]]*;[[:space:]]*q=0([.]0*)?([[:space:]]*[,;]|$)" [NC]
+  RewriteRule ${pattern} ${alternate.slice(1)} [L]`)
+    resources.push(`- [${route.title.split(' | ')[0]}](${url}) ([Markdown](${siteUrl}${alternate}))`)
+  }
   if (route.path === '/') {
     await writeFile(resolve(distDir, 'index.html'), html)
     continue
@@ -152,6 +174,17 @@ for (const [index, route] of routes.entries()) {
   await writeFile(resolve(routeDir, filename), html)
   routeRules.push(`  RewriteRule ^${escapePattern(route.path.slice(1))}/?$ _routes/${filename} [L]`)
 }
+
+await writeFile(resolve(distDir, 'llms.txt'), `# She's On First
+
+> Independent women’s baseball coverage, including sourced stories and dated WPBL statistics. Some players have season data only. Check each page for reporting dates and sources.
+
+## Public pages
+
+${resources.join('\n')}
+
+Search indexing is welcome. AI training is not permitted. Contact baseball@shesonfirst.com for corrections or reuse requests.
+`)
 
 const notFoundHtml = routeShell(baseHtml, {
   path: '/404',
@@ -164,7 +197,7 @@ await writeFile(resolve(distDir, '404.html'), notFoundHtml)
 const sitemapRoutes = routes.filter((route) => route.indexable !== false)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapRoutes.map((route) => `  <url><loc>${escapeXml(`${siteUrl}${route.path === '/' ? '/' : route.path}`)}</loc><lastmod>${route.lastmod || lastModified}</lastmod></url>`).join('\n')}
+${sitemapRoutes.map((route) => `  <url><loc>${escapeXml(`${siteUrl}${route.path === '/' ? '/' : route.path}`)}</loc>${route.lastmod ? `<lastmod>${escapeXml(route.lastmod)}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `
 await writeFile(resolve(distDir, 'sitemap.xml'), sitemap)
@@ -180,6 +213,7 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ${playerRedirects.map(({from, to}) => `  RewriteRule ^${escapePattern(from.slice(1))}/?$ ${to} [R=301,L,NE]`).join('\n')}
+${markdownRules.join('\n')}
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
@@ -197,15 +231,21 @@ ${routeRules.join('\n')}
   ExpiresByType image/svg+xml "access plus 7 days"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
+AddType text/markdown .md
+AddCharset UTF-8 .md .txt
 <IfModule mod_headers.c>
+  <FilesMatch "\\.(html|md)$">
+    Header merge Vary Accept
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <Files "index.html">
+    Header add Link "<https://shesonfirst.com/llms.txt>; rel=describedby; type=\\"text/plain\\", <https://shesonfirst.com/markdown/index.md>; rel=alternate; type=\\"text/markdown\\""
+  </Files>
   <FilesMatch "\\.(js|css)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\\.(png|jpg|jpeg|svg|woff2?)$">
     Header set Cache-Control "public, max-age=604800"
-  </FilesMatch>
-  <FilesMatch "\\.html$">
-    Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
 `

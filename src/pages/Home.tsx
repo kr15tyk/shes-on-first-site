@@ -1,3 +1,4 @@
+import publisher from '../data/publisher.json'
 import GameDayStrip from '../components/GameDayStrip'
 import DataFreshness from '../components/DataFreshness'
 import { Link } from 'react-router-dom'
@@ -46,7 +47,7 @@ export default function Home() {
           name: "She's On First",
           url: 'https://shesonfirst.com/',
           description: 'Independent women’s baseball coverage built around sourced player profiles, transparent WPBL data, and original stories.',
-          publisher: { '@type': 'Organization', name: "She's On First" },
+          publisher,
         }}
       />
       <GameDayStrip />

@@ -3,12 +3,13 @@
     "label": "Official WPBL statistics feed",
     "url": "https://stats.womensprobaseballleague.com/v1/games"
   },
-  "fetchedAt": "2026-08-30T18:09:45.283Z",
+  "fetchedAt": "2026-12-19T15:28:30.467Z",
   "timeZone": "America/New_York",
   "timeAdjustmentMinutes": 60,
   "games": [
     {
       "id": "8alsgvzc90ypwphl",
+      "period": "regular",
       "start": "2026-08-01T22:00:00.000Z",
       "rawStart": "2026-08-01T21:00:00Z",
       "status": "Final",
@@ -28,6 +29,7 @@
     },
     {
       "id": "qk2oug9ikob2a1hl",
+      "period": "regular",
       "start": "2026-08-03T00:30:00.000Z",
       "rawStart": "2026-08-02T23:30:00Z",
       "status": "Final",
@@ -47,6 +49,7 @@
     },
     {
       "id": "v7zr9elz0xc5lqbw",
+      "period": "regular",
       "start": "2026-08-06T00:30:00.000Z",
       "rawStart": "2026-08-05T23:30:00Z",
       "status": "Final",
@@ -66,6 +69,7 @@
     },
     {
       "id": "tcvtrxvuqrl488nu",
+      "period": "regular",
       "start": "2026-08-06T23:30:00.000Z",
       "rawStart": "2026-08-06T22:30:00Z",
       "status": "Final",
@@ -85,6 +89,7 @@
     },
     {
       "id": "qik38y6p8336rqzc",
+      "period": "regular",
       "start": "2026-08-08T00:30:00.000Z",
       "rawStart": "2026-08-07T23:30:00Z",
       "status": "Final",
@@ -104,6 +109,7 @@
     },
     {
       "id": "dmgjo870o24ty4q8",
+      "period": "regular",
       "start": "2026-08-08T19:00:00.000Z",
       "rawStart": "2026-08-08T18:00:00Z",
       "status": "Final",
@@ -123,6 +129,7 @@
     },
     {
       "id": "8m8qyyfytlcngh7s",
+      "period": "regular",
       "start": "2026-08-09T00:30:00.000Z",
       "rawStart": "2026-08-08T23:30:00Z",
       "status": "Final",
@@ -142,6 +149,7 @@
     },
     {
       "id": "uqnlzivjhyjg4cj9",
+      "period": "regular",
       "start": "2026-08-10T00:30:00.000Z",
       "rawStart": "2026-08-09T23:30:00Z",
       "status": "Final",
@@ -161,6 +169,7 @@
     },
     {
       "id": "rr37bu1ieptkbzhp",
+      "period": "regular",
       "start": "2026-08-13T00:30:00.000Z",
       "rawStart": "2026-08-12T23:30:00Z",
       "status": "Final",
@@ -180,6 +189,7 @@
     },
     {
       "id": "oxmfgfm084vlisfi",
+      "period": "regular",
       "start": "2026-08-14T00:30:00.000Z",
       "rawStart": "2026-08-13T23:30:00Z",
       "status": "Final",
@@ -199,6 +209,7 @@
     },
     {
       "id": "7sh6ncqvuaz87451",
+      "period": "regular",
       "start": "2026-08-15T00:30:00.000Z",
       "rawStart": "2026-08-14T23:30:00Z",
       "status": "Final",
@@ -218,6 +229,7 @@
     },
     {
       "id": "kije6tnlnl71eocg",
+      "period": "regular",
       "start": "2026-08-15T19:00:00.000Z",
       "rawStart": "2026-08-15T18:00:00Z",
       "status": "Final",
@@ -237,6 +249,7 @@
     },
     {
       "id": "20f8lv4g5kfttfg1",
+      "period": "regular",
       "start": "2026-08-16T00:30:00.000Z",
       "rawStart": "2026-08-15T23:30:00Z",
       "status": "Final",
@@ -256,6 +269,7 @@
     },
     {
       "id": "ppkwakaltuvio20t",
+      "period": "regular",
       "start": "2026-08-17T00:30:00.000Z",
       "rawStart": "2026-08-16T23:30:00Z",
       "status": "Final",
@@ -275,6 +289,7 @@
     },
     {
       "id": "193phvm8rl9cf53w",
+      "period": "regular",
       "start": "2026-08-19T23:30:00.000Z",
       "rawStart": "2026-08-19T22:30:00Z",
       "status": "Final",
@@ -294,6 +309,7 @@
     },
     {
       "id": "dtksss0az7dpa97f",
+      "period": "regular",
       "start": "2026-08-21T00:30:00.000Z",
       "rawStart": "2026-08-20T23:30:00Z",
       "status": "Final",
@@ -313,6 +329,7 @@
     },
     {
       "id": "awbrugq1q63c3uph",
+      "period": "regular",
       "start": "2026-08-22T00:30:00.000Z",
       "rawStart": "2026-08-21T23:30:00Z",
       "status": "Final",
@@ -332,6 +349,7 @@
     },
     {
       "id": "swof9w8fb4z5n6yz",
+      "period": "regular",
       "start": "2026-08-22T19:00:00.000Z",
       "rawStart": "2026-08-22T18:00:00Z",
       "status": "Final",
@@ -351,6 +369,7 @@
     },
     {
       "id": "n89hf3ji823n4p07",
+      "period": "regular",
       "start": "2026-08-23T00:30:00.000Z",
       "rawStart": "2026-08-22T23:30:00Z",
       "status": "Final",
@@ -370,6 +389,7 @@
     },
     {
       "id": "19k396na7ad9r561",
+      "period": "regular",
       "start": "2026-08-24T00:30:00.000Z",
       "rawStart": "2026-08-23T23:30:00Z",
       "status": "Final",
@@ -389,6 +409,7 @@
     },
     {
       "id": "v4tqgh11vbo55wl3",
+      "period": "regular",
       "start": "2026-08-27T00:30:00.000Z",
       "rawStart": "2026-08-26T23:30:00Z",
       "status": "Final",
@@ -408,6 +429,7 @@
     },
     {
       "id": "zpp9h33tj77csmoq",
+      "period": "regular",
       "start": "2026-08-28T00:30:00.000Z",
       "rawStart": "2026-08-27T23:30:00Z",
       "status": "Final",
@@ -427,6 +449,7 @@
     },
     {
       "id": "aqe6d881m2xt0khm",
+      "period": "regular",
       "start": "2026-08-29T00:30:00.000Z",
       "rawStart": "2026-08-28T23:30:00Z",
       "status": "Final",
@@ -446,6 +469,7 @@
     },
     {
       "id": "mksw641s8uwrx6vp",
+      "period": "regular",
       "start": "2026-08-30T00:30:00.000Z",
       "rawStart": "2026-08-29T23:30:00Z",
       "status": "Final",
@@ -464,10 +488,11 @@
       "awayScore": 6
     },
     {
-      "id": "pvp728vuqo0l7sh2",
-      "start": "2026-08-30T23:30:00.000Z",
-      "rawStart": "2026-08-30T22:30:00Z",
-      "status": "Upcoming",
+      "id": "gstfxmwv1zkcza31",
+      "period": "regular",
+      "start": "2026-08-31T00:30:00.000Z",
+      "rawStart": "2026-08-30T23:30:00Z",
+      "status": "Final",
       "venue": "",
       "homeTeam": {
         "id": "vhubhz8li07tmgq8",
@@ -479,8 +504,308 @@
         "name": "New York Heights",
         "abbr": "NY"
       },
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 11,
+      "awayScore": 9
+    },
+    {
+      "id": "1tjc78472394e3o9",
+      "period": "regular",
+      "start": "2026-09-03T00:30:00.000Z",
+      "rawStart": "2026-09-02T23:30:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "9f08or2mffx81409",
+        "name": "Boston Hunters",
+        "abbr": "BOS"
+      },
+      "awayTeam": {
+        "id": "vhubhz8li07tmgq8",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "homeScore": 5,
+      "awayScore": 8
+    },
+    {
+      "id": "uogjry1r7cxhpt96",
+      "period": "regular",
+      "start": "2026-09-04T00:30:00.000Z",
+      "rawStart": "2026-09-03T23:30:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "v4gisr4rbgmn67b0",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "awayTeam": {
+        "id": "fttth861nft1j2s7",
+        "name": "New York Heights",
+        "abbr": "NY"
+      },
+      "homeScore": 7,
+      "awayScore": 18
+    },
+    {
+      "id": "oozmyb0viot6et3k",
+      "period": "regular",
+      "start": "2026-09-05T00:30:00.000Z",
+      "rawStart": "2026-09-04T23:30:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "fttth861nft1j2s7",
+        "name": "New York Heights",
+        "abbr": "NY"
+      },
+      "awayTeam": {
+        "id": "vhubhz8li07tmgq8",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "homeScore": 14,
+      "awayScore": 2
+    },
+    {
+      "id": "67l4nvgbil9bkyrq",
+      "period": "regular",
+      "start": "2026-09-06T00:30:00.000Z",
+      "rawStart": "2026-09-05T23:30:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "9f08or2mffx81409",
+        "name": "Boston Hunters",
+        "abbr": "BOS"
+      },
+      "awayTeam": {
+        "id": "v4gisr4rbgmn67b0",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "homeScore": 6,
+      "awayScore": 10
+    },
+    {
+      "id": "fzotkodqtxf9gphm",
+      "period": "regular",
+      "start": "2026-09-07T00:30:00.000Z",
+      "rawStart": "2026-09-06T23:30:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "vhubhz8li07tmgq8",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "awayTeam": {
+        "id": "9f08or2mffx81409",
+        "name": "Boston Hunters",
+        "abbr": "BOS"
+      },
+      "homeScore": 13,
+      "awayScore": 7
+    },
+    {
+      "id": "ucwyhv1ki318nni5",
+      "period": "postseason",
+      "start": "2026-09-10T00:00:00.000Z",
+      "rawStart": "2026-09-09T23:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "r622khgeymi55fwo",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "awayTeam": {
+        "id": "rknw1oz8pl20apx4",
+        "name": "Boston Hunters",
+        "abbr": "BOS"
+      },
+      "homeScore": 6,
+      "awayScore": 4
+    },
+    {
+      "id": "j4uofrn55sr4wnlt",
+      "period": "postseason",
+      "start": "2026-09-10T23:00:00.000Z",
+      "rawStart": "2026-09-10T22:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "07xl5m9s98ckxth4",
+        "name": "New York Heights",
+        "abbr": "NY"
+      },
+      "awayTeam": {
+        "id": "e1u35z4hgkmddl84",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "homeScore": 3,
+      "awayScore": 10
+    },
+    {
+      "id": "5x0sxr7m1ntzd1z4",
+      "period": "postseason",
+      "start": "2026-09-11T23:00:00.000Z",
+      "rawStart": "2026-09-11T22:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "rknw1oz8pl20apx4",
+        "name": "Boston Hunters",
+        "abbr": "BOS"
+      },
+      "awayTeam": {
+        "id": "r622khgeymi55fwo",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "homeScore": 6,
+      "awayScore": 9
+    },
+    {
+      "id": "izvbxd4w6mcr0bew",
+      "period": "postseason",
+      "start": "2026-09-13T00:00:00.000Z",
+      "rawStart": "2026-09-12T23:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "e1u35z4hgkmddl84",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "awayTeam": {
+        "id": "07xl5m9s98ckxth4",
+        "name": "New York Heights",
+        "abbr": "NY"
+      },
+      "homeScore": 7,
+      "awayScore": 9
+    },
+    {
+      "id": "r1slo258zh4c0mwg",
+      "period": "postseason",
+      "start": "2026-09-15T00:00:00.000Z",
+      "rawStart": "2026-09-14T23:00:00Z",
+      "status": "Final",
+      "venue": "Robin Roberts Stadium",
+      "homeTeam": {
+        "id": "07xl5m9s98ckxth4",
+        "name": "New York Heights",
+        "abbr": "NY"
+      },
+      "awayTeam": {
+        "id": "e1u35z4hgkmddl84",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "homeScore": 11,
+      "awayScore": 15
+    },
+    {
+      "id": "pmt2nj85es91zxhx",
+      "period": "postseason",
+      "start": "2026-09-17T00:00:00.000Z",
+      "rawStart": "2026-09-16T23:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "r622khgeymi55fwo",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "awayTeam": {
+        "id": "e1u35z4hgkmddl84",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "homeScore": 6,
+      "awayScore": 7
+    },
+    {
+      "id": "3q3q8b72pszobk7b",
+      "period": "postseason",
+      "start": "2026-09-18T00:00:00.000Z",
+      "rawStart": "2026-09-17T23:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "r622khgeymi55fwo",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "awayTeam": {
+        "id": "e1u35z4hgkmddl84",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "homeScore": 7,
+      "awayScore": 11
+    },
+    {
+      "id": "dv41r0nfyyt0vbse",
+      "period": "postseason",
+      "start": "2026-09-20T00:00:00.000Z",
+      "rawStart": "2026-09-19T23:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "e1u35z4hgkmddl84",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "awayTeam": {
+        "id": "r622khgeymi55fwo",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "homeScore": 5,
+      "awayScore": 10
+    },
+    {
+      "id": "zfzsdiknnotmbfgo",
+      "period": "postseason",
+      "start": "2026-09-20T19:00:00.000Z",
+      "rawStart": "2026-09-20T18:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "e1u35z4hgkmddl84",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "awayTeam": {
+        "id": "r622khgeymi55fwo",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "homeScore": 4,
+      "awayScore": 17
+    },
+    {
+      "id": "pw31gzuzy86nmrhq",
+      "period": "postseason",
+      "start": "2026-09-23T00:00:00.000Z",
+      "rawStart": "2026-09-22T23:00:00Z",
+      "status": "Final",
+      "venue": "",
+      "homeTeam": {
+        "id": "r622khgeymi55fwo",
+        "name": "San Francisco Firebells",
+        "abbr": "SF"
+      },
+      "awayTeam": {
+        "id": "e1u35z4hgkmddl84",
+        "name": "Los Angeles Queens",
+        "abbr": "LA"
+      },
+      "homeScore": 0,
+      "awayScore": 2
     }
   ]
 }

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "She's On First \u2014 women's baseball media site",
+  "description": "She's On First — women's baseball media site",
   "scripts": {
     "data:wpbl": "node scripts/fetch-wpbl-data.mjs",
     "stage:reviews": "node scripts/stage-private-reviews.mjs",
@@ -25,6 +25,8 @@
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^6.0.2",
+    "linkedom": "^0.18.15",
+    "node-html-markdown": "^2.0.0",
     "typescript": "^5.9.3",
     "vite": "^8.2.2"
   }

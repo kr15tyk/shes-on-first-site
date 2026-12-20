@@ -1,0 +1,10 @@
+{
+  "@type": "Organization",
+  "@id": "https://shesonfirst.com/#organization",
+  "name": "She's On First",
+  "url": "https://shesonfirst.com/",
+  "logo": "https://shesonfirst.com/logo-lockup.png",
+  "description": "Independent coverage of women’s baseball and the WPBL’s inaugural players.",
+  "email": "baseball@shesonfirst.com",
+  "sameAs": ["https://www.instagram.com/sheson1st/"]
+}
