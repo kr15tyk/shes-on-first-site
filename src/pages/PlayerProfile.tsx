@@ -4,6 +4,7 @@ import Seo from '../components/Seo'
 import SeasonPeriodSelect from '../components/SeasonPeriodSelect'
 import PlayerSeasonStats from '../components/PlayerPeriods'
 import { usePeriodData, SeasonPeriod } from '../data/wpbl'
+import { getPlayer } from '../data/players'
 import profiles from '../data/editorialProfiles.json'
 import './player-profile.css'
 import { profileLayout } from '../data/profileLayout'
@@ -12,7 +13,8 @@ export default function PlayerProfile({ slug }: { slug: keyof typeof profiles })
   const profile = profiles[slug]
   const [period, setPeriod] = useState<SeasonPeriod>('regular')
   const { data, error, loading } = usePeriodData(period)
-  const stats = data?.players.players.find(player => player.slug === slug)
+  const statsSlug = getPlayer(slug)?.statsSlug || slug
+  const stats = data?.players.players.find(player => player.slug === statsSlug)
   const layout = useMemo(() => profileLayout(profile.html), [profile.html])
   const updated = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(`${profile.updated}T12:00:00Z`))
   return <article className="public-player-profile">

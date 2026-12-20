@@ -1,3 +1,4 @@
+import { prepareSnapshot, templateVersion } from './wpbl-release.mjs'
 import { loadRenderer, markdown } from './prerender.mjs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -77,6 +78,7 @@ const articles = [...articleSource.matchAll(articlePattern)].map((match) => ({
 }))
 
 const publisher = JSON.parse(await readFile(resolve(siteDir, 'src/data/publisher.json'), 'utf8'))
+const boards = JSON.parse(await readFile(resolve(siteDir, 'src/data/leaderboards.json'), 'utf8'))
 const routes = [
   {
     path: '/',
@@ -98,9 +100,9 @@ const routes = [
   { path: '/schedule', title: "2026 WPBL Schedule & Results | She's On First", description: 'Browse the inaugural WPBL schedule and completed results by date, status, and team.' },
   {
     path: '/leaders',
-    title: "2026 WPBL Batting & Pitching Leaders | She's On First",
-    description: 'Qualified 2026 WPBL batting and pitching leaders calculated from completed official box scores.',
-    structuredData: { '@context': 'https://schema.org', '@type': 'Dataset', name: '2026 WPBL batting and pitching leaders', url: `${siteUrl}/leaders` },
+    title: "2026 WPBL Leaders | She's On First",
+    description: 'Compare 2026 WPBL batting and pitching leaders across the regular season and postseason.',
+    structuredData: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '2026 WPBL Leaders', url: `${siteUrl}/leaders` },
   },
   { path: '/blog', title: "Project Notes | She's On First", description: "Reporting, methodology, sourcing notes, and collaboration information from She's On First." },
   {
@@ -129,6 +131,12 @@ const routes = [
     lastmod: article.date,
     structuredData: { '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.description, datePublished: article.date, mainEntityOfPage: `${siteUrl}/blog/${article.slug}` },
   })),
+  ...boards.map(({ path, category, label }) => {
+    const name = `2026 WPBL ${label} Leaders`
+    const description = `2026 WPBL ${label.toLowerCase()} leaders ranked by ${category === 'Batting' ? 'OPS' : 'ERA'}, with qualification rules and official box score sources.`
+    return { path, title: `${name} | She's On First`, description,
+      structuredData: { '@context': 'https://schema.org', '@type': 'Dataset', name, description, url: siteUrl + path } }
+  }),
   {
     path: '/analysis/wpbl-first-month',
     title: "What the WPBL’s First Month Can Tell Us | She's On First",
@@ -145,6 +153,10 @@ if (!includePrivateReviews) {
   await rm(resolve(distDir, 'review'), { recursive: true, force: true })
 }
 
+const { snapshot, digest } = await prepareSnapshot(distDir)
+const version = await templateVersion()
+const serve = file => 'data/wpbl/serve.php?file=' + file
+const statsRoutes = []
 const render = await loadRenderer()
 const markdownRules = []
 const routeRules = []
@@ -153,16 +165,25 @@ await mkdir(resolve(distDir, 'markdown'), { recursive: true })
 for (const [index, route] of routes.entries()) {
   let html = routeShell(baseHtml, route)
   if (route.indexable !== false) {
-    const body = render(route.path)
+    const rendered = render(route.path, snapshot)
+    const usesStats = route.path === '/' || route.path === '/schedule' || route.path === '/leaders'
+      || route.path.startsWith('/leaders/') || route.path.startsWith('/inaugural-60/')
+    const body = usesStats ? rendered.replace('<main id="main">', `<main id="main" data-snapshot="${digest}">`) : rendered
     const url = siteUrl + route.path
     const alternate = '/markdown/' + (route.path.slice(1) || 'index') + '.md'
     await mkdir(dirname(resolve(distDir, '.' + alternate)), { recursive: true })
-    await writeFile(resolve(distDir, '.' + alternate), markdown(body, url))
+    let text = markdown(body, url)
+    if (usesStats) {
+      const html = route.path === '/' ? 'index.html' : `_routes/${String(index).padStart(3, '0')}.html`
+      statsRoutes.push({ path: route.path, html, md: alternate.slice(1) })
+      text += `\n<!-- wpbl-snapshot: ${digest} -->\n`
+    }
+    await writeFile(resolve(distDir, '.' + alternate), text)
     html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
     const pattern = route.path === '/' ? '^$' : `^${escapePattern(route.path.slice(1))}/?$`
     markdownRules.push(`  RewriteCond %{HTTP_ACCEPT} "(^|,)[[:space:]]*text/markdown([[:space:]]*[,;]|$)" [NC]
   RewriteCond %{HTTP_ACCEPT} "!text/markdown[[:space:]]*;[[:space:]]*q=0([.]0*)?([[:space:]]*[,;]|$)" [NC]
-  RewriteRule ${pattern} ${alternate.slice(1)} [L]`)
+  RewriteRule ${pattern} ${usesStats ? serve(alternate.slice(1)) : alternate.slice(1)} [L]`)
     resources.push(`- [${route.title.split(' | ')[0]}](${url}) ([Markdown](${siteUrl}${alternate}))`)
   }
   if (route.path === '/') {
@@ -205,6 +226,9 @@ ${sitemapRoutes.map((route) => `  <url><loc>${escapeXml(`${siteUrl}${route.path 
 `
 await writeFile(resolve(distDir, 'sitemap.xml'), sitemap)
 
+if (statsRoutes.length !== 67) throw Error('Incomplete stats route set')
+await writeFile(resolve(distDir, 'data/wpbl/routes.json'), JSON.stringify({ version, routes: statsRoutes }, null, 2))
+
 const htaccess = `# Generated by scripts/build-static-routes.mjs. Do not edit dist/.htaccess by hand.
 Options -MultiViews
 DirectoryIndex index.html
@@ -217,6 +241,14 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ${playerRedirects.map(({from, to}) => `  RewriteRule ^${escapePattern(from.slice(1))}/?$ ${to} [R=301,L,NE]`).join('\n')}
 ${markdownRules.join('\n')}
+  # Resolve stats URLs directly, including LiteSpeed single-pass rewrites.
+  RewriteRule ^data/wpbl/(?:current-|wpbl-set-) - [F,L]
+${statsRoutes.map(({path,html,md}) => {
+    const pattern = path === '/' ? '^$' : '^' + escapePattern(path.slice(1)) + '/?$'
+    return '  RewriteRule ' + pattern + ' ' + serve(html) + ' [L]\n' +
+      '  RewriteRule ^(' + escapePattern(html) + '|' + escapePattern(md) + ')$ ' + serve('$1') + ' [L]'
+  }).join('\n')}
+  RewriteRule ^(data/wpbl/(?:snapshot|players|leaders|schedule|manifest)\\.json)$ ${serve('$1')} [L]
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]

@@ -3,7 +3,7 @@
     "label": "Official WPBL statistics feed",
     "url": "https://stats.womensprobaseballleague.com/v1/games"
   },
-  "fetchedAt": "2026-12-19T15:28:30.467Z",
+  "fetchedAt": "2026-12-20T16:02:24.029Z",
   "throughDate": "2026-09-22",
   "timeZone": "America/New_York",
   "transformations": [

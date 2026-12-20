@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useSyncExternalStore } from 'react'
 
 export type Team = {
   id: string
@@ -133,38 +133,69 @@ export type WpblData = {
   }
 }
 
-const dataPromises = new Map<string, Promise<WpblData>>()
+const livePath = '/data/wpbl/snapshot.json'
+type View = { data: WpblData | null; error: string }
+const initial: View = { data: null, error: '' }
 
-function loadWpblData(path: string) {
-  if (!dataPromises.has(path)) {
-    dataPromises.set(path, fetch(path, { cache: 'no-store' }).then(async (response) => {
+// All mounted tables and freshness notices switch snapshots together.
+function createFeed(path: string) {
+  const listeners = new Set<() => void>()
+  let view = initial
+  let pending = false
+  let timer: ReturnType<typeof setInterval>
+  let lastCheck = 0
+  async function refresh() {
+    if (pending || (view.data && (path !== livePath || Date.now() - lastCheck < 60_000))) return
+    pending = true
+    try {
+      const response = await fetch(path, { cache: 'no-store', signal: AbortSignal.timeout(20000) })
       if (!response.ok) throw new Error('The inaugural-season data could not be loaded.')
       const data = await response.json()
-      if (data.schemaVersion !== 1 || !data.schedule?.games || !data.players?.players || !data.leaders || !data.manifest) {
+      if (data.schemaVersion !== 1 || !data.schedule?.games || !data.players?.players || !data.leaders || !data.manifest ||
+        (path === livePath && (!data.periods?.regular || !data.periods?.postseason))) {
         throw new Error('The season snapshot is unavailable. Please try again later.')
       }
-      return data as WpblData
-    }).catch((error) => { dataPromises.delete(path); throw error }))
+      lastCheck = Date.now()
+      view = { data, error: '' }
+    } catch (reason) {
+      view = { data: view.data, error: view.data ? 'Refresh failed. Showing the last available snapshot.' :
+        reason instanceof Error ? reason.message : 'Unable to load season data.' }
+    } finally {
+      pending = false
+      listeners.forEach(notify => notify())
+    }
   }
-  return dataPromises.get(path)!
+  function whenVisible() { if (!document.hidden) void refresh() }
+  function subscribe(notify: () => void) {
+    listeners.add(notify)
+    if (listeners.size === 1) {
+      void refresh()
+      if (path === livePath) {
+        timer = setInterval(whenVisible, 5 * 60_000)
+        document.addEventListener('visibilitychange', whenVisible)
+      }
+    }
+    return () => {
+      listeners.delete(notify)
+      if (!listeners.size && path === livePath) {
+        clearInterval(timer)
+        document.removeEventListener('visibilitychange', whenVisible)
+      }
+    }
+  }
+  return { subscribe, read: () => view }
 }
 
+const feeds = new Map<string, ReturnType<typeof createFeed>>()
 export const SnapshotContext = createContext<WpblData | null>(null)
 
-export function useWpblData(path = '/data/wpbl/snapshot.json') {
+export function useWpblData(path = livePath) {
   const snapshot = useContext(SnapshotContext)
-  const [data, setData] = useState<WpblData | null>(path === '/data/wpbl/snapshot.json' ? snapshot : null)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    let mounted = true
-    loadWpblData(path)
-      .then((value) => mounted && setData(value))
-      .catch((reason: Error) => mounted && setError(reason.message))
-    return () => { mounted = false }
-  }, [path])
-
-  return { data, error, loading: !data && !error }
+  if (!feeds.has(path)) feeds.set(path, createFeed(path))
+  const feed = feeds.get(path)!
+  const client = useSyncExternalStore(feed.subscribe, feed.read, () => initial)
+  const data = path === livePath && snapshot ? snapshot : client.data
+  return { data, error: client.error, loading: !data && !client.error }
 }
 
 export const formatGameDate = (value: string, options?: Intl.DateTimeFormatOptions) =>

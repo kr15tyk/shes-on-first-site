@@ -1,0 +1,6 @@
+[
+  { "path": "/leaders/2026/regular-season/batting", "period": "regular", "category": "Batting", "label": "Regular Season Batting" },
+  { "path": "/leaders/2026/regular-season/pitching", "period": "regular", "category": "Pitching", "label": "Regular Season Pitching" },
+  { "path": "/leaders/2026/postseason/batting", "period": "postseason", "category": "Batting", "label": "Postseason Batting" },
+  { "path": "/leaders/2026/postseason/pitching", "period": "postseason", "category": "Pitching", "label": "Postseason Pitching" }
+]

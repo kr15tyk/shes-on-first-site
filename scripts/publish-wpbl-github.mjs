@@ -1,8 +1,15 @@
+import { gunzipSync } from 'node:zlib'
+import { sha } from './wpbl-release.mjs'
 import { readFile, appendFile } from 'node:fs/promises'
 import { validateSnapshot } from './wpbl-validation.mjs'
 
 const bytes = await readFile('artifacts/wpbl/data/snapshot.json')
 validateSnapshot(JSON.parse(bytes), JSON.parse(await readFile('artifacts/wpbl/previous.json')))
+const release = await readFile('artifacts/wpbl/release.json.gz')
+const bundle = JSON.parse(gunzipSync(release))
+if (bundle.digest !== sha(bytes) || bundle.snapshot !== bytes.toString() || Object.keys(bundle.pages).length !== 67) {
+  throw new Error('Refusing to publish mismatched WPBL release')
+}
 const api = 'https://api.github.com/repos/kr15tyk/shes-on-first-site'
 async function request(path, method = 'GET', body, allowMissing = false) {
   const response = await fetch(`${api}${path}`, { method, headers: {
@@ -15,8 +22,12 @@ async function request(path, method = 'GET', body, allowMissing = false) {
 }
 if (!process.env.GITHUB_TOKEN) throw new Error('Missing GitHub workflow token')
 const ref = await request('/git/ref/heads/wpbl-data', 'GET', undefined, true)
-const blob = await request('/git/blobs', 'POST', { content: bytes.toString('base64'), encoding: 'base64' })
-const tree = await request('/git/trees', 'POST', { tree: [{ path: 'snapshot.json', mode: '100644', type: 'blob', sha: blob.sha }] })
+const entries = []
+for (const [path, content] of [['snapshot.json', bytes], ['release.json.gz', release]]) {
+  const blob = await request('/git/blobs', 'POST', { content: content.toString('base64'), encoding: 'base64' })
+  entries.push({ path, mode: '100644', type: 'blob', sha: blob.sha })
+}
+const tree = await request('/git/trees', 'POST', { tree: entries })
 const commit = await request('/git/commits', 'POST', { message: 'Publish validated WPBL statistics', tree: tree.sha, parents: ref ? [ref.object.sha] : [] })
 if (ref) await request('/git/refs/heads/wpbl-data', 'PATCH', { sha: commit.sha, force: false })
 else await request('/git/refs', 'POST', { ref: 'refs/heads/wpbl-data', sha: commit.sha })

@@ -3,6 +3,8 @@ declare(strict_types=1);
 // CLI-only updater: no credentials and no remote code execution.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
+require_once __DIR__ . '/release.php';
+
 function checkSnapshot(array $data, ?array $previous = null): void {
     if (($data['schemaVersion'] ?? null) !== 1) throw new RuntimeException('Unsupported schema');
     foreach (['schedule','leaders','players','manifest'] as $key) {
@@ -52,7 +54,7 @@ function runUpdater(): void {
     if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) return;
     try {
         $body = '';
-        $curl = curl_init('https://raw.githubusercontent.com/kr15tyk/shes-on-first-site/wpbl-data/snapshot.json');
+        $curl = curl_init('https://raw.githubusercontent.com/kr15tyk/shes-on-first-site/wpbl-data/release.json.gz');
         curl_setopt_array($curl, [CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 15, CURLOPT_TIMEOUT => 45,
             CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
             CURLOPT_USERAGENT => 'ShesOnFirst-StatsUpdater/1.0',
@@ -63,8 +65,9 @@ function runUpdater(): void {
             }]);
         if (curl_exec($curl) === false || curl_getinfo($curl, CURLINFO_HTTP_CODE) !== 200) throw new RuntimeException('HTTPS data download failed');
         curl_close($curl);
-        $changed = installSnapshot($body, __DIR__);
-        file_put_contents(__DIR__ . '/pull-status.json', json_encode(['ok' => true, 'checkedAt' => gmdate('c'), 'changed' => $changed, 'sha256' => hash('sha256', $body)]));
+        $state = installRelease($body, __DIR__);
+        $changed = $state['changed'];
+        file_put_contents(__DIR__ . '/pull-status.json', json_encode(['ok' => true, 'checkedAt' => gmdate('c')] + $state));
         echo $changed ? "Validated statistics installed.\n" : "Statistics already current.\n";
     } catch (Throwable $error) {
         file_put_contents(__DIR__ . '/pull-status.json', json_encode(['ok' => false, 'checkedAt' => gmdate('c'), 'message' => 'Update failed; previous snapshot retained.']));

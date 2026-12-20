@@ -3,7 +3,7 @@
     "label": "Official WPBL statistics feed",
     "url": "https://stats.womensprobaseballleague.com/v1/games"
   },
-  "fetchedAt": "2026-12-19T15:28:30.467Z",
+  "fetchedAt": "2026-12-20T16:02:24.029Z",
   "qualifications": {
     "batting": "Minimum 30 plate appearances",
     "pitching": "Minimum 7.5 innings pitched",

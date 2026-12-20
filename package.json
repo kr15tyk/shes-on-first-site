@@ -9,11 +9,13 @@
     "stage:reviews": "node scripts/stage-private-reviews.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/build-static-routes.mjs",
+    "build:stats": "npm run build && node scripts/pack-wpbl-release.mjs",
     "build:with-reviews": "npm run stage:reviews && tsc --noEmit && vite build && INCLUDE_PRIVATE_REVIEWS=1 node scripts/build-static-routes.mjs",
     "test": "node --test --test-skip-pattern='staged review' tests/*.test.mjs",
     "check": "npm run build && npm test",
     "preview": "vite preview",
     "data:refresh": "node scripts/refresh-wpbl.mjs",
+    "verify:stats": "node scripts/verify-wpbl-http.mjs",
     "test:wpbl": "node --test tests/wpbl-automation.test.mjs"
   },
   "dependencies": {

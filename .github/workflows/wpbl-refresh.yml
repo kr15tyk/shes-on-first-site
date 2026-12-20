@@ -47,6 +47,14 @@ jobs:
       - name: Flag overdue source data
         if: steps.refresh.outputs.source_stale == 'true'
         run: echo '::warning::The league feed still lists a past game as uncompleted. See the refresh report.'
+      - name: Build and verify all public statistics views
+        if: steps.refresh.outputs.retry_host != 'true'
+        env:
+          WPBL_BUILD_SNAPSHOT: artifacts/wpbl/data/snapshot.json
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm run build:stats
+          node --test tests/wpbl-release.test.mjs
       - name: Publish validated data for Hostinger
         if: steps.refresh.outputs.retry_host != 'true'
         env:

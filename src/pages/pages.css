@@ -834,3 +834,19 @@
 .roster-group-heading h2 { margin: 0; }
 .roster-group-heading > span { white-space: nowrap; font-size: .85rem; }
 .pt-captain { display: block; margin-bottom: 6px; color: var(--mint); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+.board-section + .board-section { margin-top: 3rem; }
+.board-section h2 { margin-bottom: 1rem; }
+.leader-tabs a.chip { text-decoration: none; text-align: center; }
+@media (max-width: 600px) {
+  .leader-tabs[role="navigation"] { display: grid; grid-template-columns: 1fr 1fr; }
+  .leader-tabs a.chip { white-space: normal; padding: 8px; }
+}
+.leader-tabs a.chip-on,
+.leader-tabs a.chip-on:hover,
+.leader-tabs a.chip-on:focus-visible {
+  color: #0a0620;
+  background: linear-gradient(100deg, #b6adff, #55e2ca);
+}
+.leader-tabs a:focus-visible,
+.leaderboard-panel:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }

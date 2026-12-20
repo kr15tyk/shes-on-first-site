@@ -87,10 +87,10 @@ test('the public build contains exact deep routes, metadata, sitemap, and a true
   const routeFiles = await readdir(resolve(siteDir, 'dist/_routes'))
   const routeHtml = await Promise.all(routeFiles.map((file) => read(`dist/_routes/${file}`)))
 
-  assert.equal(routeFiles.length, 71)
-  assert.equal(buildManifest.routeShells, 72)
-  assert.equal(buildManifest.sitemapUrls, 71)
-  assert.equal((sitemap.match(/<url>/g) || []).length, 71)
+  assert.equal(routeFiles.length, 75)
+  assert.equal(buildManifest.routeShells, 76)
+  assert.equal(buildManifest.sitemapUrls, 75)
+  assert.equal((sitemap.match(/<url>/g) || []).length, 75)
   assert.ok(sitemap.includes('/inaugural-60/raine-padgham'))
   const raineDraft = routeHtml.find(html => html.includes('https://shesonfirst.com/inaugural-60/raine-padgham'))
   assert.match(raineDraft, /<meta name="robots" content="index,follow"/)
@@ -244,7 +244,7 @@ test('every public page is readable without scripts and has a Markdown counterpa
     const mdPath = 'markdown/' + (path.slice(1) || 'index') + '.md'
     const md = await read('dist/' + mdPath)
     assert.ok(index.includes('](' + url + ')') && index.includes('/' + mdPath + ')'), path)
-    assert.ok(rules.includes(' ' + mdPath + ' [L]'), path)
+    assert.ok(rules.includes(' ' + mdPath + ' [L]') || rules.includes('serve.php?file=' + mdPath + ' [L]'), path)
     assert.equal(doc.querySelectorAll('h1').length, 1, path)
     assert.match(md, /^# .+/m, path)
     assert.doesNotMatch(md, /\/review\/|Loading this player/)
@@ -253,7 +253,7 @@ test('every public page is readable without scripts and has a Markdown counterpa
     }
     pages.set(path, { doc, md })
   }
-  assert.equal(pages.size, 71)
+  assert.equal(pages.size, 75)
   const home = pages.get('/').doc
   const publisher = JSON.parse(home.querySelector('#sof-publisher').textContent)
   assert.equal(JSON.parse(home.querySelector('#sof-structured-data').textContent).publisher['@id'], publisher['@id'])

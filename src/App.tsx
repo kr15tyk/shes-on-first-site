@@ -9,6 +9,7 @@ import InauguralSixty from './pages/InauguralSixty'
 import Player from './pages/Player'
 import About from './pages/About'
 import Schedule from './pages/Schedule'
+import boards from './data/leaderboards.json'
 import Leaders from './pages/Leaders'
 import NotFound from './pages/NotFound'
 import profiles from './data/editorialProfiles.json'
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/inaugural-60/:slug" element={<Player />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/leaders" element={<Leaders />} />
+        {boards.map(board => <Route key={board.path} path={board.path} element={<Leaders board={board} />} />)}
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<Article />} />
         {Object.keys(profiles).map(slug => <Route key={slug} path={`/features/${slug}`} element={<LegacyPlayerLink slug={slug} />} />)}

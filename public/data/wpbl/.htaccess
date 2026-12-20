@@ -1,5 +1,5 @@
 <IfModule mod_headers.c>
-  <FilesMatch "^snapshot\.json$">
+  <FilesMatch "^(snapshot|players|leaders|schedule|manifest|pull-status)\.json$">
     Header set Cache-Control "no-store"
     Header set X-Content-Type-Options "nosniff"
   </FilesMatch>
