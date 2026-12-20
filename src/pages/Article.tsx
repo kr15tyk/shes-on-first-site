@@ -1,3 +1,4 @@
+import publisher from '../data/publisher.json'
 import { useParams, Link } from 'react-router-dom'
 import { getArticle, articles, heroGradients } from '../data/articles'
 import ArticleCard from '../components/ArticleCard'
@@ -37,7 +38,7 @@ export default function Article() {
           datePublished: article.date,
           dateModified: article.date,
           author: { '@type': 'Organization', name: article.author },
-          publisher: { '@type': 'Organization', name: "She's On First" },
+          publisher,
           mainEntityOfPage: `https://shesonfirst.com/blog/${article.slug}`,
         }}
       />

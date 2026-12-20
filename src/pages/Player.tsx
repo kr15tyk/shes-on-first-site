@@ -1,3 +1,4 @@
+import { PlayerHeading, PlayerLinks as Related } from '../components/PlayerDiscovery'
 import { useState } from 'react'
 import SeasonPeriodSelect from '../components/SeasonPeriodSelect'
 import { useParams, Link } from 'react-router-dom'
@@ -33,27 +34,13 @@ export default function Player() {
   if (!p.published) {
     return (
       <article>
-        <Seo
-          title={`${p.name} — ${p.team} | She's On First`}
-          description={`${p.name} is a ${p.position} for the ${p.team}. View her dated WPBL season snapshot and developing sourced profile.`}
-          path={`/inaugural-60/${p.slug}`}
-          type="profile"
-          structuredData={{
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: p.name,
-            jobTitle: `Professional baseball ${p.position}`,
-            memberOf: { '@type': 'SportsTeam', name: p.team },
-            url: `https://shesonfirst.com/inaugural-60/${p.slug}`,
-          }}
-        />
+        <PlayerHeading player={p} />
         <section className="player-hero">
           <div className="container player-hero-grid">
             <div className="player-photo" style={{ background: playerHero[p.hero] }}>
               <span className="player-photo-note">Player image pending rights review</span>
             </div>
             <div className="player-intro">
-              <Link to="/inaugural-60" className="back-link">← The Inaugural 60</Link>
               <span className="tag">Season data</span>
               <h1>{p.name}</h1>
               <div className="player-facts">
@@ -76,6 +63,7 @@ export default function Player() {
         <section className="section pt-0">
           <div className="container"><div className="profile-coming panel"><span className="eyebrow">Full profile coming soon</span><p>Biography, sources, and imagery publish after editorial, factual-review, and image-rights work is complete.</p></div></div>
         </section>
+        <Related player={p} />
       </article>
     )
   }

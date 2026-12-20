@@ -1,6 +1,5 @@
+import { PlayerHeading, PlayerLinks as Related } from '../components/PlayerDiscovery'
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import Seo from '../components/Seo'
 import SeasonPeriodSelect from '../components/SeasonPeriodSelect'
 import PlayerSeasonStats from '../components/PlayerPeriods'
 import { usePeriodData, SeasonPeriod } from '../data/wpbl'
@@ -13,18 +12,15 @@ export default function PlayerProfile({ slug }: { slug: keyof typeof profiles })
   const profile = profiles[slug]
   const [period, setPeriod] = useState<SeasonPeriod>('regular')
   const { data, error, loading } = usePeriodData(period)
-  const statsSlug = getPlayer(slug)?.statsSlug || slug
+  const player = getPlayer(slug)!
+  const statsSlug = player.statsSlug || slug
   const stats = data?.players.players.find(player => player.slug === statsSlug)
   const layout = useMemo(() => profileLayout(profile.html), [profile.html])
   const updated = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(`${profile.updated}T12:00:00Z`))
   return <article className="public-player-profile">
-    <Seo title={`${profile.name} — Player Profile | She’s On First`}
-      description={`The baseball story, career timeline and regular-season and postseason statistics of ${profile.name}.`}
-      path={`/inaugural-60/${slug}`} type="profile" noindex={!profile.published}
-      structuredData={{ '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: `https://shesonfirst.com/inaugural-60/${slug}` }} />
+    <PlayerHeading player={player} />
     {!profile.published && <div className="draft-banner">Public profile draft · Not published</div>}
     <div className="profile-intro container">
-      <Link to="/inaugural-60">← The Inaugural 60</Link>
       <p>Profile reporting updated {updated} · <a href="#season-stats">Jump to season statistics</a></p>
     </div>
     <nav className="profile-jump-links shell" aria-label="On this player profile">
@@ -52,5 +48,6 @@ export default function PlayerProfile({ slug }: { slug: keyof typeof profiles })
     <div className="profile-editorial" dangerouslySetInnerHTML={{ __html: layout.additional }} />
     <section className="section" id="player-sources"><div className="shell reading"><span className="eyebrow">Sources</span><h2>What we checked</h2><div dangerouslySetInnerHTML={{ __html: layout.sources.html }} /></div></section>
     <div className="container profile-corrections"><h2>Data notes</h2><p>Regular-season and postseason statistics are kept separate and show their own through-dates. Those dates describe league-wide coverage, not necessarily this player’s last appearance. Sources carry their original check dates; refreshing statistics does not imply every biographical source was checked again.</p><p>Have a correction or a source to add? <a href="mailto:baseball@shesonfirst.com">Email She’s On First.</a></p></div>
+    <Related player={player} />
   </article>
 }

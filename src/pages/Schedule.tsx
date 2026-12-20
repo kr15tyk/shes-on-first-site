@@ -1,3 +1,4 @@
+import { teamId } from '../components/PlayerDiscovery'
 import DataFreshness from '../components/DataFreshness'
 import { useMemo, useState } from 'react'
 import { formatGameDate, formatGameTime, Game, SeasonPeriod, periodLabels, useWpblData } from '../data/wpbl'
@@ -9,20 +10,26 @@ function GameCard({ game }: { game: Game }) {
   const final = game.status === 'Final'
 
   return (
-    <article className="schedule-card panel">
+    <article className="schedule-card panel" itemScope itemType="https://schema.org/SportsEvent"
+      itemID={'https://shesonfirst.com/schedule#game-' + game.id}>
+      <meta itemProp="name" content={game.awayTeam.name + ' at ' + game.homeTeam.name} />
+      <meta itemProp="startDate" content={game.start} />
+      <meta itemProp="sport" content="Baseball" />
       <div className="schedule-card-top">
         <span className={`game-status game-status-${game.status.toLowerCase()}`}>{game.status}</span>
         <span className="meta">{final ? 'Completed' : formatGameTime(game.start)}</span>
       </div>
       <div className="schedule-matchup">
-        <div className="schedule-team-row">
+        <div className="schedule-team-row" itemProp="awayTeam" itemScope
+          itemType="https://schema.org/SportsTeam" itemID={teamId(game.awayTeam.name)}>
           <span className="team-code">{game.awayTeam.abbr}</span>
-          <span>{game.awayTeam.name}</span>
+          <span itemProp="name">{game.awayTeam.name}</span>
           <strong>{final || game.status === 'Live' ? game.awayScore : '—'}</strong>
         </div>
-        <div className="schedule-team-row">
+        <div className="schedule-team-row" itemProp="homeTeam" itemScope
+          itemType="https://schema.org/SportsTeam" itemID={teamId(game.homeTeam.name)}>
           <span className="team-code">{game.homeTeam.abbr}</span>
-          <span>{game.homeTeam.name}</span>
+          <span itemProp="name">{game.homeTeam.name}</span>
           <strong>{final || game.status === 'Live' ? game.homeScore : '—'}</strong>
         </div>
       </div>

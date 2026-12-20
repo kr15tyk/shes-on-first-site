@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 
 type StructuredData = Record<string, unknown> | Record<string, unknown>[]
 
@@ -11,6 +11,8 @@ type SeoProps = {
   noindex?: boolean
   structuredData?: StructuredData
 }
+
+export const SeoCapture = createContext<((props: SeoProps) => void) | null>(null)
 
 const siteUrl = 'https://shesonfirst.com'
 const defaultTitle = "She's On First — Women's Baseball"
@@ -63,6 +65,9 @@ export default function Seo({
   noindex = false,
   structuredData,
 }: SeoProps) {
+  const capture = useContext(SeoCapture)
+  structuredData ??= { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: siteUrl + path }
+  capture?.({ title, description, path, image, type, noindex, structuredData })
   useEffect(() => {
     const url = `${siteUrl}${path}`
     document.title = title

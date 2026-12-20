@@ -850,3 +850,15 @@
 }
 .leader-tabs a:focus-visible,
 .leaderboard-panel:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+
+.player-trail, .player-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1rem;
+}
+.player-trail { padding-block: 1rem; font-size: .9rem; }
+.player-related { padding-block: 1rem 3rem; }
+.player-related h2 { font-size: 1.3rem; }
+.player-related ul { list-style: none; padding: 0; margin: .75rem 0 1.75rem; }
+.player-trail a, .player-related a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }

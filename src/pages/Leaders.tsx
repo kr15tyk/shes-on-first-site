@@ -9,7 +9,7 @@ const profileSlugs = new Map(allPlayers.map(p => [p.statsSlug || p.slug, p.slug]
 
 function PlayerName({ slug, name }: { slug: string; name: string }) {
   return profileSlugs.has(slug) ? (
-    <Link className="leader-player-link" to={`/inaugural-60/${profileSlugs.get(slug)}`}>{name}</Link>
+    <Link itemProp="url" className="leader-player-link" to={`/inaugural-60/${profileSlugs.get(slug)}`}>{name}</Link>
   ) : <>{name}</>
 }
 
@@ -64,13 +64,13 @@ function BoardTable({ board }: { board: Board }) {
       <p>No players have qualified for this leaderboard yet.</p>}
     {data && category === 'Batting' && (
       <div className="leaderboard-panel panel table-wrap" tabIndex={0}>
-        <table aria-label={board.label} className="table leaders-table">
+        <table itemScope itemType="https://schema.org/ItemList" aria-label={board.label} className="table leaders-table">
           <thead><tr><th>#</th><th className="ta-left">Player</th><th>Team</th><th>G</th><th>PA</th><th>AVG</th><th>OPS</th><th>HR</th><th>RBI</th><th>SB</th></tr></thead>
           <tbody>
             {data.leaders.batting.map((player) => (
-              <tr key={player.id}>
-                <td className="rank">{player.rank}</td>
-                <td className="ta-left strong"><PlayerName slug={player.slug} name={player.name} /><span className="leader-position">{player.position}</span></td>
+              <tr key={player.id} itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+                <td itemProp="position" className="rank">{player.rank}</td>
+                <td className="ta-left strong"><span itemProp="name"><PlayerName slug={player.slug} name={player.name} /></span><span className="leader-position">{player.position}</span></td>
                 <td><span className="team-code compact">{player.teamAbbr}</span></td>
                 <td>{player.g}</td><td>{player.pa}</td><td>{formatRate(player.avg)}</td><td className="leader-highlight">{formatRate(player.ops)}</td><td>{player.hr}</td><td>{player.rbi}</td><td>{player.sb}</td>
               </tr>
@@ -82,13 +82,13 @@ function BoardTable({ board }: { board: Board }) {
 
     {data && category === 'Pitching' && (
       <div className="leaderboard-panel panel table-wrap" tabIndex={0}>
-        <table aria-label={board.label} className="table leaders-table">
+        <table itemScope itemType="https://schema.org/ItemList" aria-label={board.label} className="table leaders-table">
           <thead><tr><th>#</th><th className="ta-left">Player</th><th>Team</th><th>G</th><th>IP</th><th>ERA</th><th>WHIP</th><th>SO</th></tr></thead>
           <tbody>
             {data.leaders.pitching.map((player) => (
-              <tr key={player.id}>
-                <td className="rank">{player.rank}</td>
-                <td className="ta-left strong"><PlayerName slug={player.slug} name={player.name} /><span className="leader-position">{player.position}</span></td>
+              <tr key={player.id} itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+                <td itemProp="position" className="rank">{player.rank}</td>
+                <td className="ta-left strong"><span itemProp="name"><PlayerName slug={player.slug} name={player.name} /></span><span className="leader-position">{player.position}</span></td>
                 <td><span className="team-code compact">{player.teamAbbr}</span></td>
                 <td>{player.g}</td><td>{player.ip}</td><td className="leader-highlight">{player.era.toFixed(2)}</td><td>{player.whip.toFixed(2)}</td><td>{player.so}</td>
               </tr>

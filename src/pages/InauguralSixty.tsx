@@ -1,3 +1,4 @@
+import { person, teamId } from '../components/PlayerDiscovery'
 import { useMemo, useState } from 'react'
 import { allPlayers } from '../data/players'
 import PlayerCard from '../components/PlayerCard'
@@ -47,14 +48,18 @@ export default function InauguralSixty() {
     <>
       <Seo
         title="The Inaugural 60 | She's On First"
-        description="Search the working roster of 60 players across the four inaugural WPBL teams and open each player’s player page with her profile and season statistics."
+        description="Find the 60 players on the four inaugural WPBL rosters by name, team or position. Explore 2026 statistics and published player stories."
         path="/inaugural-60"
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
           name: 'The Inaugural 60',
           url: 'https://shesonfirst.com/inaugural-60',
-          numberOfItems: allPlayers.length,
+          mainEntity: {
+            '@type': 'ItemList', numberOfItems: allPlayers.length,
+            itemListOrder: 'https://schema.org/ItemListUnordered',
+            itemListElement: allPlayers.map(person),
+          },
         }}
       />
       <section className="page-head sixty-head">
@@ -122,7 +127,7 @@ export default function InauguralSixty() {
           {filteredPlayers.length > 0 ? (
             <div className="roster-groups">
               {groups.map((group) => (
-                <section className="roster-group" key={group.name} aria-label={group.name}>
+                <section id={teamId(group.name).split('#')[1]} className="roster-group" key={group.name} aria-label={group.name}>
                   <div className="roster-group-heading">
                     <h2>{group.name}</h2>
                     <span className="muted">{group.players.length} {group.players.length === 1 ? 'player' : 'players'}</span>

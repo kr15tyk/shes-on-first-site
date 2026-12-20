@@ -98,7 +98,7 @@ test('the public build contains exact deep routes, metadata, sitemap, and a true
     assert.ok(sitemap.includes(`/inaugural-60/${slug}`))
     assert.ok(!sitemap.includes(`/features/${slug}`))
     assert.ok(htaccess.includes(`RewriteRule ^features/${slug}/?$ /inaugural-60/${slug} [R=301,L,NE]`))
-    const shell = routeHtml.find(html => html.includes(`https://shesonfirst.com/inaugural-60/${slug}`))
+    const shell = routeHtml.find(html => html.includes(`rel="canonical" href="https://shesonfirst.com/inaugural-60/${slug}"`))
     assert.match(shell, /<meta name="robots" content="index,follow"/)
     assert.match(shell, /"@type":"Person"/)
   }
@@ -111,7 +111,7 @@ test('the public build contains exact deep routes, metadata, sitemap, and a true
     assert.ok(htaccess.includes(`RewriteRule ^inaugural-60/${player.slug}/?$`), `route rule is missing ${player.slug}`)
   }
 
-  const denaeShell = routeHtml.find((html) => html.includes('Denae Benites — WPBL Player'))
+  const denaeShell = routeHtml.find((html) => html.includes('Denae Benites Stats &amp; Profile'))
   assert.ok(denaeShell)
   assert.match(denaeShell, /<meta name="robots" content="index,follow"/)
   assert.match(denaeShell, /<link rel="canonical" href="https:\/\/shesonfirst\.com\/inaugural-60\/denae-benites"/)

@@ -12,13 +12,14 @@ assert.ok(/^http:\/\/127\.0\.0\.1:\d+$/.test(origin) || /^https:\/\/shesonfirst\
 const tmp = await mkdtemp(join(tmpdir(), 'verify-wpbl-'))
 const base = 'https://shesonfirst.com'
 let requests = 0
+const discovery = process.argv.includes('--discovery')
 let generation
 const tracked = new Set(['snapshot', ...parts].map(key => '/data/wpbl/' + key + '.json'))
 async function get(path, accept) {
   const r = await fetch(origin + path, { headers: { accept }, redirect: 'manual', signal: AbortSignal.timeout(15000) })
   assert.equal(r.status, 200, path + ' ' + accept)
   assert.ok(r.headers.get('content-type')?.startsWith(accept), path + ' ' + accept)
-  if (origin.startsWith(base) && tracked.has(path)) {
+  if ((discovery || origin.startsWith(base)) && tracked.has(path)) {
     const current = r.headers.get('x-wpbl-release')
     assert.match(current || '', /^wpbl-set-[a-f0-9]{24}$/, path)
     generation ??= current
@@ -50,6 +51,27 @@ try {
   const sitemap = await fetch(origin + '/sitemap.xml', { redirect: 'error', signal: AbortSignal.timeout(15000) })
   assert.equal(sitemap.status, 200)
   const actual = await sitemap.text()
+  if (discovery) {
+    assert.equal(sitemap.headers.get('x-wpbl-release'), generation)
+    const check = async (path, target) => {
+      const response = await fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(15000) })
+      await response.body?.cancel()
+      requests++
+      assert.equal(response.status, target ? 301 : 404, path)
+      if (target) assert.equal(new URL(response.headers.get('location'), origin).pathname, target, path)
+    }
+    await check('/index.html','/')
+    for (const path of paths.slice(1)) await check(path + '/', path)
+    for (const [i, path] of paths.entries()) {
+      if (!i) continue
+      const prefix = '/_routes/' + String(i).padStart(3,'0') + '.html'
+      await check(prefix, path)
+    }
+    for (const rule of JSON.parse(await readFile('dist/build-manifest.json')).playerRedirects) {
+      await check(rule.from, rule.to)
+    }
+    for (const path of ['/analysis/wpbl-first-month','/_routes/075.html','/missing-public-route','/data/wpbl/serve.php?file=index.html']) await check(path)
+  }
   async function worker() {
     while (paths.length) {
       const path = paths.shift()

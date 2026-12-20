@@ -7,7 +7,7 @@ header('Vary: Accept');
 try {
     $manifest = json_decode(file_get_contents(__DIR__.'/routes.json'), true, 16, JSON_THROW_ON_ERROR);
     $file = $_GET['file'] ?? '';
-    $types = [];
+    $types = ['sitemap.xml' => 'application/xml'];
     foreach ($manifest['routes'] as $route) {
         $types[$route['html']] = 'text/html';
         $types[$route['md']] = 'text/markdown';
@@ -22,6 +22,9 @@ try {
     if (!$stream) throw new RuntimeException('Unavailable release');
     header('Content-Type: '.$types[$file].'; charset=UTF-8');
     header('X-WPBL-Release: '.($active ?? 'baseline'));
+    if ($types[$file] === 'text/markdown' && str_starts_with($_SERVER['REQUEST_URI'], '/markdown/')) {
+        header('X-Robots-Tag: noindex, follow');
+    }
     if ($file === 'index.html') header('Link: <https://shesonfirst.com/llms.txt>; rel=describedby');
     fpassthru($stream);
     fclose($stream);

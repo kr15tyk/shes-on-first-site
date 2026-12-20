@@ -40,6 +40,11 @@ function discardRelease(string $dir, string $name): void {
     rmdir($root);
 }
 
+// Ignore polling timestamps and the digest marker when dating a content change.
+function substantiveText(string $md): string {
+    return preg_replace('~Last checked [^\\n]+? (?:EST|EDT)\\.|<!-- wpbl-snapshot: [a-f0-9]{64} -->~', '', $md);
+}
+
 function installRelease(string $compressed, string $dir): array {
     $json = gzdecode($compressed, 8000000);
     if ($json === false) throw new RuntimeException('Unreadable release');
@@ -78,6 +83,13 @@ function installRelease(string $compressed, string $dir): array {
     foreach (['players', 'leaders', 'manifest', 'schedule'] as $part) {
         $files["data/wpbl/$part.json"] = json_encode($data[$part], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
+    // Use the trusted local sitemap. Never accept new URLs from a data bundle.
+    $baseline = dirname($dir, 2);
+    $prior = $active ? $root : $baseline;
+    $sitemap = file_get_contents("$baseline/sitemap.xml");
+    $priorMap = $active && is_file("$root/sitemap.xml") ? file_get_contents("$root/sitemap.xml") : $sitemap;
+    $checked = substr($data['manifest']['fetchedAt'], 0, 10);
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $checked)) throw new RuntimeException('Invalid check date');
     foreach ($routes as $route) {
         $page = $pages[$route['path']];
         $main = $page['main'];
@@ -95,8 +107,16 @@ function installRelease(string $compressed, string $dir): array {
         $files[$html] = preg_replace_callback('~<main id="main"[^>]*>.*?</main>~s', fn() => $main, $shell, -1, $count);
         if ($count !== 1) throw new RuntimeException('Invalid local page shell');
         $files[$route['md']] = $md;
+        $oldPath = $prior . '/' . $route['md'];
+        $changed = is_file($oldPath) && substantiveText(file_get_contents($oldPath)) !== substantiveText($md);
+        $entry = '~(<loc>https://shesonfirst[.]com' . preg_quote($route['path'], '~') . '</loc>)<lastmod>([0-9-]{10})</lastmod>~';
+        $oldDate = preg_match($entry, $priorMap, $match) ? $match[2] : '';
+        $sitemap = preg_replace_callback($entry, fn($m) =>
+            $m[1] . '<lastmod>' . max($m[2], $oldDate, $changed ? $checked : '') . '</lastmod>', $sitemap, -1, $hits);
+        if ($hits !== 1) throw new RuntimeException('Missing stats sitemap entry');
     }
     if (count($files) !== 139) throw new RuntimeException('Duplicate output filename');
+    $files['sitemap.xml'] = $sitemap;
     $files['data/wpbl/routes.json'] = file_get_contents("$dir/routes.json");
     if ($active && $body === $old) {
         $intact = true;

@@ -28,7 +28,7 @@ test('a correction moves every format together and rejected updates retain the a
   const dir = host + '/data/wpbl'
   await mkdir(dir, { recursive: true })
   const manifest = JSON.parse(await readFile('dist/data/wpbl/routes.json'))
-  for (const file of ['data/wpbl/routes.json', 'data/wpbl/snapshot.json', ...manifest.routes.map(r => r.html)]) {
+  for (const file of ['sitemap.xml', 'data/wpbl/routes.json', 'data/wpbl/snapshot.json', ...manifest.routes.flatMap(r => [r.html, r.md])]) {
     await cp('dist/' + file, host + '/' + file)
   }
   const install = bytes => JSON.parse(execFileSync('php', ['-r',
@@ -70,6 +70,19 @@ test('a correction moves every format together and rejected updates retain the a
   const active = (await pointer())[0]
   assert.notEqual(active, initial)
   const rootPath = dir + '/' + active
+  const currentMap = await readFile(rootPath + '/sitemap.xml','utf8')
+  const originalMap = await readFile(dir + '/' + initial + '/sitemap.xml','utf8')
+  assert.equal(originalMap, await readFile('dist/sitemap.xml','utf8'))
+  const dateOf = (xml, path) => xml.split('<loc>https://shesonfirst.com' + path + '</loc><lastmod>')[1].split('<')[0]
+  assert.equal(dateOf(currentMap,'/schedule'),dateOf(originalMap,'/schedule'))
+  assert.equal(dateOf(currentMap,'/leaders/2026/regular-season/batting'),corrected.manifest.fetchedAt.slice(0,10))
+  const rollback = () => execFileSync('php', ['-r',
+    'require "public/data/wpbl/release.php"; [$now,$old]=readPointer($argv[1]); switchRelease($argv[1],$old,$now);', link])
+  rollback()
+  assert.deepEqual(await pointer(),[initial,active])
+  assert.equal((await verifyPages(dir + '/' + initial)).digest,sha(await readFile(dir + '/snapshot.json')))
+  rollback()
+  assert.deepEqual(await pointer(),[active,initial])
   const visible = JSON.parse(await readFile(rootPath + '/data/wpbl/snapshot.json'))
   assert.equal(visible.periods.regular.leaders.batting[0].sb, before + 1)
   assert.equal((await verifyPages(rootPath)).digest, installed.sha256)
