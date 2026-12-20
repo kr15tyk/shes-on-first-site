@@ -255,7 +255,8 @@ test('every public page is readable without scripts and has a Markdown counterpa
   }
   assert.equal(pages.size, 71)
   const home = pages.get('/').doc
-  const { publisher } = JSON.parse(home.querySelector('#sof-structured-data').textContent)
+  const publisher = JSON.parse(home.querySelector('#sof-publisher').textContent)
+  assert.equal(JSON.parse(home.querySelector('#sof-structured-data').textContent).publisher['@id'], publisher['@id'])
   assert.equal(publisher['@type'], 'Organization')
   assert.ok(publisher.sameAs.includes('https://www.instagram.com/sheson1st/'))
   assert.match(await read('dist/robots.txt'), /Content-Signal: search=yes, ai-train=no/)

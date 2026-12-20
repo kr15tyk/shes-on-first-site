@@ -84,7 +84,7 @@ const routes = [
     description: 'Independent women’s baseball coverage built around sourced player profiles, transparent WPBL data, and original stories.',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'WebSite', publisher,
+      '@type': 'WebSite', publisher: { '@id': publisher['@id'] },
       name: "She's On First",
       url: `${siteUrl}/`,
     },
@@ -166,6 +166,9 @@ for (const [index, route] of routes.entries()) {
     resources.push(`- [${route.title.split(' | ')[0]}](${url}) ([Markdown](${siteUrl}${alternate}))`)
   }
   if (route.path === '/') {
+    // Expose the publisher independently for readers that only inspect top-level types.
+    const organization = JSON.stringify({ '@context': 'https://schema.org', ...publisher }).replaceAll('<', '\\u003c')
+    html = html.replace('</head>', () => `<script type="application/ld+json" id="sof-publisher">${organization}</script>\n  </head>`)
     await writeFile(resolve(distDir, 'index.html'), html)
     continue
   }
@@ -239,7 +242,7 @@ AddCharset UTF-8 .md .txt
     Header set Cache-Control "no-cache"
   </FilesMatch>
   <Files "index.html">
-    Header add Link "<https://shesonfirst.com/llms.txt>; rel=describedby; type=\\"text/plain\\", <https://shesonfirst.com/markdown/index.md>; rel=alternate; type=\\"text/markdown\\""
+    Header add Link "<https://shesonfirst.com/llms.txt>; rel=describedby"
   </Files>
   <FilesMatch "\\.(js|css)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
