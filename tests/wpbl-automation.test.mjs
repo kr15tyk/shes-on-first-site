@@ -331,3 +331,18 @@ test('Hostinger timeouts switch to fresh, bounded IPv4 reads of the same URL', a
     ipv4Impl: async () => new Response('invalid'),
   }), /2 attempt/)
 })
+
+test('only a final Hostinger connection timeout permits a new runner', async () => {
+  const { HostReadTimeout } = await import('../scripts/wpbl-host-fetch.mjs')
+  const timeout = async () => { throw new TypeError('fetch failed', { cause: { code: 'ETIMEDOUT' } }) }
+  const read = ipv4Impl => fetchHostJson('https://example.com/status.json', 'Host status', {
+    sleep: async () => {}, fetchImpl: timeout, ipv4Impl,
+  })
+  await assert.rejects(read(timeout), HostReadTimeout)
+  await assert.rejects(read(async () => {
+    throw new Error('aborted', { cause: new DOMException('deadline', 'TimeoutError') })
+  }), HostReadTimeout)
+  for (const response of [() => new Response('', { status: 403 }), () => new Response('invalid')]) {
+    await assert.rejects(read(response), error => !(error instanceof HostReadTimeout))
+  }
+})

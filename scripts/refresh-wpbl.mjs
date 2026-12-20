@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile, appendFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { validateSnapshot } from './wpbl-validation.mjs'
-import { fetchHostJson } from './wpbl-host-fetch.mjs'
+import { fetchHostJson, HostReadTimeout } from './wpbl-host-fetch.mjs'
 
 const root = resolve('artifacts/wpbl')
 await mkdir(root, { recursive: true })
@@ -42,5 +42,6 @@ try {
 } catch (error) {
   await writeFile(resolve(root, 'failure.txt'), `${error.message}\n`)
   console.error(error.message)
-  process.exitCode = 1
+  // Only an exhausted live host timeout can move collection to another runner.
+  process.exitCode = error instanceof HostReadTimeout ? 75 : 1
 }

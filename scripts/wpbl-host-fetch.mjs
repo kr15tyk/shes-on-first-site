@@ -37,6 +37,8 @@ export function readHostIPv4(url, { signal, headers }, index) {
   })
 }
 
+export class HostReadTimeout extends Error {}
+
 // Retry reads only; never substitute an old checkout for the live baseline.
 export async function fetchHostJson(url, label, {
   allowMissing = false,
@@ -47,6 +49,7 @@ export async function fetchHostJson(url, label, {
   let ipv4Index = -1
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     let retryable = false
+    let timedOut = false
     try {
       let response
       try {
@@ -57,8 +60,10 @@ export async function fetchHostJson(url, label, {
         response = ipv4Index < 0 ? await fetchImpl(url, options) : await ipv4Impl(url, options, ipv4Index++)
       } catch (error) {
         retryable = true
-        const code = error.cause?.code || error.code
-        if (ipv4Index < 0 && (error.name === 'TimeoutError' || ['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT'].includes(code))) {
+        const code = error.code || error.cause?.code
+        timedOut = error.name === 'TimeoutError' || error.cause?.name === 'TimeoutError'
+          || ['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT'].includes(code)
+        if (ipv4Index < 0 && timedOut) {
           ipv4Index = 0
         }
         throw new Error(`${error.message}${code ? ` (${code})` : ''}`)
@@ -74,7 +79,8 @@ export async function fetchHostJson(url, label, {
       return await response.json()
     } catch (error) {
       if (!retryable || attempt === 3) {
-        throw new Error(`${label} (${url}) failed after ${attempt} attempt(s): ${error.message}`, { cause: error })
+        const Failure = timedOut ? HostReadTimeout : Error
+        throw new Failure(`${label} (${url}) failed after ${attempt} attempt(s): ${error.message}`, { cause: error })
       }
       const delay = ipv4Index < 0 ? attempt * 1000 : attempt * 5000
       console.warn(`${label} attempt ${attempt}: ${error.message}. Retrying via ${ipv4Index < 0 ? 'fetch' : 'fresh IPv4 HTTPS'} in ${delay}ms`)

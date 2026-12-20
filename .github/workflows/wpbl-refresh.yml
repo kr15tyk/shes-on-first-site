@@ -18,9 +18,11 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
-    env:
+    outputs:
+      retry_host: ${{ steps.refresh.outputs.retry_host }}
+    env: &refresh_env
       WPBL_HOST_PULL_ENABLED: ${{ vars.WPBL_HOST_PULL_ENABLED }}
-    steps:
+    steps: &refresh_steps
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -33,19 +35,38 @@ jobs:
         run: php -l public/data/wpbl/pull.php && php tests/wpbl-pull.test.php && php -l public/data/wpbl/live.php && php tests/wpbl-live.test.php
       - name: Collect, validate and compare official statistics
         id: refresh
-        run: node scripts/refresh-wpbl.mjs
+        run: |
+          status=0
+          node scripts/refresh-wpbl.mjs || status=$?
+          if [[ "$status" == 75 && "$GITHUB_JOB" == refresh ]]; then
+            echo "::warning::Hostinger read timed out. Retrying collection on a separate runner."
+            echo "retry_host=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$status"
+          fi
       - name: Flag overdue source data
         if: steps.refresh.outputs.source_stale == 'true'
         run: echo '::warning::The league feed still lists a past game as uncompleted. See the refresh report.'
       - name: Publish validated data for Hostinger
+        if: steps.refresh.outputs.retry_host != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/publish-wpbl-github.mjs
       - name: Preserve evidence and rollback data
-        if: always()
+        if: always() && steps.refresh.outputs.retry_host != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: wpbl-refresh-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/wpbl/
           if-no-files-found: ignore
           retention-days: 30
+
+  retry_host:
+    needs: refresh
+    if: needs.refresh.outputs.retry_host == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env: *refresh_env
+    steps: *refresh_steps
