@@ -5,7 +5,7 @@
       "label": "Official WPBL statistics feed",
       "url": "https://stats.womensprobaseballleague.com/v1/games"
     },
-    "fetchedAt": "2026-12-23T17:18:21.162Z",
+    "fetchedAt": "2026-12-24T17:16:18.912Z",
     "timeZone": "America/New_York",
     "timeAdjustmentMinutes": 60,
     "games": [
@@ -816,7 +816,7 @@
       "label": "Official WPBL statistics feed",
       "url": "https://stats.womensprobaseballleague.com/v1/games"
     },
-    "fetchedAt": "2026-12-23T17:18:21.162Z",
+    "fetchedAt": "2026-12-24T17:16:18.912Z",
     "qualifications": {
       "batting": "Minimum 30 plate appearances",
       "pitching": "Minimum 7.5 innings pitched",
@@ -1351,7 +1351,7 @@
       "label": "Official WPBL statistics feed",
       "url": "https://stats.womensprobaseballleague.com/v1/games"
     },
-    "fetchedAt": "2026-12-23T17:18:21.162Z",
+    "fetchedAt": "2026-12-24T17:16:18.912Z",
     "throughDate": "2026-09-22",
     "method": "Calculated from box scores marked complete by the official WPBL statistics feed.",
     "players": [
@@ -1361,7 +1361,7 @@
           "70rhe3ul6tticdxu",
           "n6fptazerna1mwyt"
         ],
-        "profileUrl": null,
+        "profileUrl": "https://www.womensprobaseballleague.com/players/addisyn-baird/",
         "slug": "addisyn-baird",
         "name": "Addisyn Baird",
         "team": "Los Angeles Queens",
@@ -1373,7 +1373,7 @@
             "70rhe3ul6tticdxu",
             "n6fptazerna1mwyt"
           ],
-          "profileUrl": null,
+          "profileUrl": "https://www.womensprobaseballleague.com/players/addisyn-baird/",
           "slug": "addisyn-baird",
           "name": "Addisyn Baird",
           "team": "Los Angeles Queens",
@@ -1402,7 +1402,7 @@
             "70rhe3ul6tticdxu",
             "n6fptazerna1mwyt"
           ],
-          "profileUrl": null,
+          "profileUrl": "https://www.womensprobaseballleague.com/players/addisyn-baird/",
           "slug": "addisyn-baird",
           "name": "Addisyn Baird",
           "team": "Los Angeles Queens",
@@ -4245,7 +4245,7 @@
           "3vw0yx2ob4wb4me0",
           "g03ry24i1v31ubum"
         ],
-        "profileUrl": null,
+        "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
         "slug": "olivia-bricker",
         "name": "Olivia Bricker",
         "team": "Boston Hunters",
@@ -4257,7 +4257,7 @@
             "3vw0yx2ob4wb4me0",
             "g03ry24i1v31ubum"
           ],
-          "profileUrl": null,
+          "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
           "slug": "olivia-bricker",
           "name": "Olivia Bricker",
           "team": "Boston Hunters",
@@ -4286,7 +4286,7 @@
             "3vw0yx2ob4wb4me0",
             "g03ry24i1v31ubum"
           ],
-          "profileUrl": null,
+          "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
           "slug": "olivia-bricker",
           "name": "Olivia Bricker",
           "team": "Boston Hunters",
@@ -4308,7 +4308,7 @@
           "gwnsxjnoq1owclex",
           "ow19tkcctx9fd643"
         ],
-        "profileUrl": null,
+        "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
         "slug": "paloma-benach",
         "name": "Paloma Benach",
         "team": "Boston Hunters",
@@ -4320,7 +4320,7 @@
             "gwnsxjnoq1owclex",
             "ow19tkcctx9fd643"
           ],
-          "profileUrl": null,
+          "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
           "slug": "paloma-benach",
           "name": "Paloma Benach",
           "team": "Boston Hunters",
@@ -4349,7 +4349,7 @@
             "gwnsxjnoq1owclex",
             "ow19tkcctx9fd643"
           ],
-          "profileUrl": null,
+          "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
           "slug": "paloma-benach",
           "name": "Paloma Benach",
           "team": "Boston Hunters",
@@ -4371,7 +4371,7 @@
           "amwr4e8td49jgh3p",
           "vjeeaoxap16nadnw"
         ],
-        "profileUrl": null,
+        "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
         "slug": "peyton-coria",
         "name": "Peyton Coria",
         "team": "San Francisco Firebells",
@@ -4383,7 +4383,7 @@
             "amwr4e8td49jgh3p",
             "vjeeaoxap16nadnw"
           ],
-          "profileUrl": null,
+          "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
           "slug": "peyton-coria",
           "name": "Peyton Coria",
           "team": "San Francisco Firebells",
@@ -4412,7 +4412,7 @@
             "amwr4e8td49jgh3p",
             "vjeeaoxap16nadnw"
           ],
-          "profileUrl": null,
+          "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
           "slug": "peyton-coria",
           "name": "Peyton Coria",
           "team": "San Francisco Firebells",
@@ -5092,7 +5092,7 @@
       "label": "Official WPBL statistics feed",
       "url": "https://stats.womensprobaseballleague.com/v1/games"
     },
-    "fetchedAt": "2026-12-23T17:18:21.162Z",
+    "fetchedAt": "2026-12-24T17:16:18.912Z",
     "throughDate": "2026-09-22",
     "timeZone": "America/New_York",
     "transformations": [
@@ -5153,7 +5153,7 @@
           "label": "Official WPBL statistics feed",
           "url": "https://stats.womensprobaseballleague.com/v1/games"
         },
-        "fetchedAt": "2026-12-23T17:18:21.162Z",
+        "fetchedAt": "2026-12-24T17:16:18.912Z",
         "qualifications": {
           "batting": "Minimum 2 plate appearances per team game in this period",
           "pitching": "Minimum 0.5 innings pitched per team game in this period",
@@ -5556,7 +5556,7 @@
               "gwnsxjnoq1owclex",
               "ow19tkcctx9fd643"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
             "slug": "paloma-benach",
             "name": "Paloma Benach",
             "team": "Boston Hunters",
@@ -5688,7 +5688,7 @@
           "label": "Official WPBL statistics feed",
           "url": "https://stats.womensprobaseballleague.com/v1/games"
         },
-        "fetchedAt": "2026-12-23T17:18:21.162Z",
+        "fetchedAt": "2026-12-24T17:16:18.912Z",
         "throughDate": "2026-09-06",
         "method": "Calculated from completed official box scores classified by the source season type.",
         "players": [
@@ -5698,7 +5698,7 @@
               "70rhe3ul6tticdxu",
               "n6fptazerna1mwyt"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/addisyn-baird/",
             "slug": "addisyn-baird",
             "name": "Addisyn Baird",
             "team": "Los Angeles Queens",
@@ -5710,7 +5710,7 @@
                 "70rhe3ul6tticdxu",
                 "n6fptazerna1mwyt"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/addisyn-baird/",
               "slug": "addisyn-baird",
               "name": "Addisyn Baird",
               "team": "Los Angeles Queens",
@@ -8562,7 +8562,7 @@
               "3vw0yx2ob4wb4me0",
               "g03ry24i1v31ubum"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
             "slug": "olivia-bricker",
             "name": "Olivia Bricker",
             "team": "Boston Hunters",
@@ -8574,7 +8574,7 @@
                 "3vw0yx2ob4wb4me0",
                 "g03ry24i1v31ubum"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
               "slug": "olivia-bricker",
               "name": "Olivia Bricker",
               "team": "Boston Hunters",
@@ -8603,7 +8603,7 @@
                 "3vw0yx2ob4wb4me0",
                 "g03ry24i1v31ubum"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
               "slug": "olivia-bricker",
               "name": "Olivia Bricker",
               "team": "Boston Hunters",
@@ -8625,7 +8625,7 @@
               "gwnsxjnoq1owclex",
               "ow19tkcctx9fd643"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
             "slug": "paloma-benach",
             "name": "Paloma Benach",
             "team": "Boston Hunters",
@@ -8637,7 +8637,7 @@
                 "gwnsxjnoq1owclex",
                 "ow19tkcctx9fd643"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
               "slug": "paloma-benach",
               "name": "Paloma Benach",
               "team": "Boston Hunters",
@@ -8666,7 +8666,7 @@
                 "gwnsxjnoq1owclex",
                 "ow19tkcctx9fd643"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
               "slug": "paloma-benach",
               "name": "Paloma Benach",
               "team": "Boston Hunters",
@@ -8688,7 +8688,7 @@
               "amwr4e8td49jgh3p",
               "vjeeaoxap16nadnw"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
             "slug": "peyton-coria",
             "name": "Peyton Coria",
             "team": "San Francisco Firebells",
@@ -8700,7 +8700,7 @@
                 "amwr4e8td49jgh3p",
                 "vjeeaoxap16nadnw"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
               "slug": "peyton-coria",
               "name": "Peyton Coria",
               "team": "San Francisco Firebells",
@@ -8729,7 +8729,7 @@
                 "amwr4e8td49jgh3p",
                 "vjeeaoxap16nadnw"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
               "slug": "peyton-coria",
               "name": "Peyton Coria",
               "team": "San Francisco Firebells",
@@ -9423,7 +9423,7 @@
           "label": "Official WPBL statistics feed",
           "url": "https://stats.womensprobaseballleague.com/v1/games"
         },
-        "fetchedAt": "2026-12-23T17:18:21.162Z",
+        "fetchedAt": "2026-12-24T17:16:18.912Z",
         "qualifications": {
           "batting": "Minimum 2 plate appearances per team game in this period",
           "pitching": "Minimum 0.5 innings pitched per team game in this period",
@@ -9960,7 +9960,7 @@
           "label": "Official WPBL statistics feed",
           "url": "https://stats.womensprobaseballleague.com/v1/games"
         },
-        "fetchedAt": "2026-12-23T17:18:21.162Z",
+        "fetchedAt": "2026-12-24T17:16:18.912Z",
         "throughDate": "2026-09-22",
         "method": "Calculated from completed official box scores classified by the source season type.",
         "players": [
@@ -9970,7 +9970,7 @@
               "70rhe3ul6tticdxu",
               "n6fptazerna1mwyt"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/addisyn-baird/",
             "slug": "addisyn-baird",
             "name": "Addisyn Baird",
             "team": "Los Angeles Queens",
@@ -9982,7 +9982,7 @@
                 "70rhe3ul6tticdxu",
                 "n6fptazerna1mwyt"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/addisyn-baird/",
               "slug": "addisyn-baird",
               "name": "Addisyn Baird",
               "team": "Los Angeles Queens",
@@ -10011,7 +10011,7 @@
                 "70rhe3ul6tticdxu",
                 "n6fptazerna1mwyt"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/addisyn-baird/",
               "slug": "addisyn-baird",
               "name": "Addisyn Baird",
               "team": "Los Angeles Queens",
@@ -12390,7 +12390,7 @@
               "3vw0yx2ob4wb4me0",
               "g03ry24i1v31ubum"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
             "slug": "olivia-bricker",
             "name": "Olivia Bricker",
             "team": "Boston Hunters",
@@ -12402,7 +12402,7 @@
                 "3vw0yx2ob4wb4me0",
                 "g03ry24i1v31ubum"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
               "slug": "olivia-bricker",
               "name": "Olivia Bricker",
               "team": "Boston Hunters",
@@ -12431,7 +12431,7 @@
                 "3vw0yx2ob4wb4me0",
                 "g03ry24i1v31ubum"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/olivia-bricker/",
               "slug": "olivia-bricker",
               "name": "Olivia Bricker",
               "team": "Boston Hunters",
@@ -12453,7 +12453,7 @@
               "gwnsxjnoq1owclex",
               "ow19tkcctx9fd643"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
             "slug": "paloma-benach",
             "name": "Paloma Benach",
             "team": "Boston Hunters",
@@ -12465,7 +12465,7 @@
                 "gwnsxjnoq1owclex",
                 "ow19tkcctx9fd643"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
               "slug": "paloma-benach",
               "name": "Paloma Benach",
               "team": "Boston Hunters",
@@ -12494,7 +12494,7 @@
                 "gwnsxjnoq1owclex",
                 "ow19tkcctx9fd643"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/paloma-benach/",
               "slug": "paloma-benach",
               "name": "Paloma Benach",
               "team": "Boston Hunters",
@@ -12516,7 +12516,7 @@
               "amwr4e8td49jgh3p",
               "vjeeaoxap16nadnw"
             ],
-            "profileUrl": null,
+            "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
             "slug": "peyton-coria",
             "name": "Peyton Coria",
             "team": "San Francisco Firebells",
@@ -12528,7 +12528,7 @@
                 "amwr4e8td49jgh3p",
                 "vjeeaoxap16nadnw"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
               "slug": "peyton-coria",
               "name": "Peyton Coria",
               "team": "San Francisco Firebells",
@@ -12557,7 +12557,7 @@
                 "amwr4e8td49jgh3p",
                 "vjeeaoxap16nadnw"
               ],
-              "profileUrl": null,
+              "profileUrl": "https://www.womensprobaseballleague.com/players/peyton-coria/",
               "slug": "peyton-coria",
               "name": "Peyton Coria",
               "team": "San Francisco Firebells",
