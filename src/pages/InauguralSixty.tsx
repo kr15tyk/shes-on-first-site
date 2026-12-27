@@ -48,7 +48,7 @@ export default function InauguralSixty() {
     <>
       <Seo
         title="The Inaugural 60 | She's On First"
-        description="Find the 60 players on the four inaugural WPBL rosters by name, team or position. Explore 2026 statistics and published player stories."
+        description="Explore players from the four inaugural WPBL teams by name, team or position. Explore 2026 statistics and published player stories."
         path="/inaugural-60"
         structuredData={{
           '@context': 'https://schema.org',
@@ -64,7 +64,7 @@ export default function InauguralSixty() {
       />
       <section className="page-head sixty-head">
         <div className="container">
-          <span className="eyebrow">Working Roster</span>
+          <span className="eyebrow">WPBL Opening Day</span>
           <h1>The Inaugural 60</h1>
           <p className="page-lede">
             Explore the players from the WPBL’s four inaugural teams. Our list of 60 may

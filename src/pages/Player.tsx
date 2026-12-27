@@ -37,17 +37,14 @@ export default function Player() {
         <PlayerHeading player={p} />
         <section className="player-hero">
           <div className="container player-hero-grid">
-            <div className="player-photo" style={{ background: playerHero[p.hero] }}>
-              <span className="player-photo-note">Player image pending rights review</span>
-            </div>
+            <div className="player-photo" style={{ background: playerHero[p.hero] }} aria-hidden="true" />
             <div className="player-intro">
-              <span className="tag">Season data</span>
+              {stats && <span className="tag">2026 WPBL stats</span>}
               <h1>{p.name}</h1>
               <div className="player-facts">
                 <span><b>Team</b>{p.team}</span>
                 <span><b>Position</b>{p.position}</span>
               </div>
-              <p className="page-lede muted">Explore her WPBL statistics below. Her full baseball story is still being researched.</p>
             </div>
           </div>
         </section>
@@ -60,9 +57,6 @@ export default function Player() {
           loading={loading}
           error={error}
         />
-        <section className="section pt-0">
-          <div className="container"><div className="profile-coming panel"><span className="eyebrow">Full profile coming soon</span><p>Biography, sources, and imagery publish after editorial, factual-review, and image-rights work is complete.</p></div></div>
-        </section>
         <Related player={p} />
       </article>
     )
@@ -76,7 +70,7 @@ export default function Player() {
     <article>
       <Seo
         title={`${p.name} — ${p.team} | She's On First`}
-        description={`${p.name} is a ${p.position} for the ${p.team}. Read her sourced women’s baseball profile and dated season record.`}
+        description={`${p.name} is a ${p.position} for the ${p.team}. Read her baseball profile and browse her WPBL stats.`}
         path={`/inaugural-60/${p.slug}`}
         type="profile"
         structuredData={{
@@ -92,7 +86,6 @@ export default function Player() {
         <div className="container player-hero-grid">
           <div className="player-photo" style={{ background: playerHero[p.hero] }}>
             <span className="player-photo-num">{String(p.number).padStart(2, '0')}</span>
-            <span className="player-photo-note">Image pending rights review</span>
           </div>
           <div className="player-intro">
             <Link to="/inaugural-60" className="back-link">← The Inaugural 60</Link>
@@ -132,10 +125,6 @@ export default function Player() {
         <div className="container player-body">
           {p.quote && <blockquote className="player-quote">“{p.quote}”</blockquote>}
           {(p.bio || []).map((para, i) => <p key={i} className={i === 0 ? 'lead-para' : ''}>{para}</p>)}
-          <div className="article-note">
-            Every public profile distinguishes verified facts, uncertainty, and first-person
-            material, with sources and image rights documented.
-          </div>
         </div>
       </section>
 

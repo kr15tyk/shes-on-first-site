@@ -30,15 +30,14 @@ export default function About() {
         <div className="container about-wrap">
           <div className="about-main">
             <p className="lead-para">
-              She&rsquo;s On First is an independent documentation project. The Inaugural 60
-              records the players reported across the four opening-day WPBL rosters while
-              the authoritative cohort is still being confirmed.
+              She&rsquo;s On First is an independent record of women&rsquo;s baseball. The
+              Inaugural 60 covers players from the WPBL&rsquo;s four inaugural teams.
+              The list may change as we verify Opening Day rosters.
             </p>
             <p>
-              Women have played baseball for as long as the game has existed, and for just as long their
-              stories have gone under-told. We exist to change that: to put these players on the record
-              through careful sourcing, visible uncertainty, responsible image use, and
-              to follow the game forward as it grows.
+              Women have played baseball for as long as the game has existed. We tell their
+              stories and follow the game as it grows. We cite our sources, identify
+              firsthand accounts, and document permissions for the images we use.
             </p>
             <p>
               Alongside player profiles and stories, She&rsquo;s On First is building a

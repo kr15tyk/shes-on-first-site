@@ -60,8 +60,7 @@ export default function Home() {
               It starts with sixty.<br /><span className="grad-text">It doesn&rsquo;t end there.</span>
             </h1>
             <p className="hero-lede">
-              She&rsquo;s On First is an independent record of the Inaugural 60 — the
-              provisional working cohort of players who opened the WPBL&rsquo;s first season.
+              Meet the players from the WPBL&rsquo;s first season.
             </p>
             <div className="hero-cta">
               <Link to="/inaugural-60" className="btn btn-primary">Meet the Inaugural 60</Link>
@@ -136,9 +135,6 @@ export default function Home() {
           <div className="sixty-grid home-sixty">
             {showcase.map(p => <PlayerCard key={p.slug} player={p} />)}
           </div>
-          <p className="meta sixty-caption">
-            All 60 players tracked — profiles publish after source, editorial, and image-rights review.
-          </p>
         </div>
       </section>
 
