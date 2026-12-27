@@ -67,24 +67,14 @@ export default function InauguralSixty() {
           <span className="eyebrow">Working Roster</span>
           <h1>The Inaugural 60</h1>
           <p className="page-lede">
-            Sixty players across four inaugural teams. This working reconstruction remains
-            provisional while the authoritative opening-day roster is confirmed.
+            Explore the players from the WPBL’s four inaugural teams. Our list of 60 may
+            change as we verify the Opening Day rosters.
           </p>
         </div>
       </section>
 
       <section className="section pt-0">
         <div className="container">
-          <div className="sixty-note panel">
-            <div>
-              <strong>60 players tracked.</strong>{' '}
-              <span className="muted">
-                Profiles publish only after their claims, sources, editorial review, and
-                image rights are documented. Roster corrections remain possible.
-              </span>
-            </div>
-          </div>
-
           <div className="roster-discovery panel">
             <div className="roster-search">
               <label htmlFor="roster-search">Find a player</label>
